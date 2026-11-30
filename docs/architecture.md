@@ -228,9 +228,12 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
 - `Modes/ScrollMode` (step 8): "Scroll" action of the crown. The white circle stays fixed on
   the cursor. Gaze inside the circle: nothing scrolls (dead zone). Gaze above, below, right or
   left: the window under the cursor scrolls in that direction (Windows mouse wheel, one direction
-  at a time), faster as the gaze gets further from the circle, up to `MaxScrollSpeed` (5 notches/s
+  at a time), from `StartScrollSpeed` (0.5 notch/s by default, issue #183: before, the speed was
+  0 at the edge and the gaze had to go a bit too far) as soon as the gaze leaves the circle,
+  faster as the gaze gets further from the circle, up to `MaxScrollSpeed` (5 notches/s
   by default) six `CircleRadius` beyond the edge (three before issue #125). Gentle start (issue #52): the speed follows a
-  curve with the distance (squared: slow near the circle) and each start begins at 20 % of it,
+  curve with the distance (squared: slow near the circle) and each start begins at 20 % of the
+  part above the start speed,
   reaching 100 % in 1.5 s. A small green arc on the circle shows the
   direction. Nothing scrolls during the first 0.4 s, unless the gaze has been inside the circle
   (on entry the gaze is still on the crown icon), nor when the gaze is lost, more than 200 px off the screen (a gaze slightly off the screen counts, to widen the

@@ -97,7 +97,9 @@ désactive (pour les jeux où l'on regarde un endroit fixe, bouton enfoncé).
 
 On choisit « Défilement » dans le choix d'action. Le cercle reste en place. On regarde au-dessus,
 en dessous, à gauche ou à droite pour faire défiler dans ce sens : plus le regard est loin, plus
-c'est rapide. Regarder dans le cercle arrête. « Retour » (bord droit) termine le défilement ; regarder hors de l'écran à droite pendant une
+c'est rapide. Regarder dans le cercle arrête. Juste à côté du cercle, la page défile déjà
+lentement (« Vitesse de départ » dans l'onglet « Défilement » des paramètres ; 0 rend le départ
+très lent, loin du cercle). « Retour » (bord droit) termine le défilement ; regarder hors de l'écran à droite pendant une
 seconde aussi.
 
 ## Menu

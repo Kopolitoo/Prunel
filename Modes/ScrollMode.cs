@@ -32,7 +32,9 @@ namespace Prunel
     ///   - DIRECTION: gaze above the circle → up, below → down, on the right → right, on the
     ///     left → left. Only one direction at a time: the one with the largest gap from the
     ///     center (no diagonal);
-    ///   - SPEED: 0 at the edge of the dead zone, then it increases with the distance, up to
+    ///   - SPEED: [StartScrollSpeed] as soon as the gaze leaves the dead zone (issue #183: with
+    ///     a speed of 0 there, the gaze had to go a bit too far before the page started to
+    ///     scroll slowly), then it increases with the distance, up to
     ///     [MaxScrollSpeed] notches per second at [MaxSpeedRadii] × [CircleRadius] beyond the
     ///     edge (six radii, issue #125: three made the speed hard to control). This speed-up
     ///     distance is always
@@ -44,7 +46,8 @@ namespace Prunel
     ///         very slow near the circle, faster further away. Halfway: a quarter of the
     ///         maximum speed (instead of half);
     ///       · time: each start (leaving the dead zone, or a new direction) begins at
-    ///         [RampStartFraction] of this speed, which then reaches 100 % in [RampMs];
+    ///         [RampStartFraction] of the speed above [StartScrollSpeed], which then reaches
+    ///         100 % in [RampMs]. The start speed itself is never lowered: it is already slow;
     ///   - Windows "wheel events" are sent: the window under the cursor scrolls (Windows setting
     ///     "Scroll inactive windows when I hover over them", on by default).
     ///
@@ -355,9 +358,10 @@ namespace Prunel
 
             // 6. The wanted speed and, outside the dead zone, the direction (one axis only: the
             //    one with the largest gap).
-            //    Speed: from 0 at the edge of the dead zone to [MaxScrollSpeed] [MaxSpeedRadii] whole
-            //    [CircleRadius] further, along a curve, and lowered during the first moments of
-            //    each start (see the class comment).
+            //    Speed: from [StartScrollSpeed] at the edge of the dead zone to [MaxScrollSpeed]
+            //    [MaxSpeedRadii] whole [CircleRadius] further, along a curve; the part above the
+            //    start speed is lowered during the first moments of each start (see the class
+            //    comment).
             //    In the dead zone, the previous direction is kept: the speed goes smoothly back
             //    down to 0 there, in the same direction.
             double wantedSpeed = 0;
@@ -387,7 +391,8 @@ namespace Prunel
                 double ramp = Math.Min(1.0, (now - _rampStartMs) / RampMs);
                 double timeFactor = RampStartFraction + (1 - RampStartFraction) * ramp;
 
-                wantedSpeed = fraction * timeFactor * p.MaxScrollSpeed;
+                double startSpeed = Math.Min(p.StartScrollSpeed, p.MaxScrollSpeed);
+                wantedSpeed = startSpeed + fraction * timeFactor * (p.MaxScrollSpeed - startSpeed);
             }
             else
             {

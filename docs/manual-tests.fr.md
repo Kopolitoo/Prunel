@@ -658,6 +658,21 @@ jeton).
    souris. Dans `settings.json`, "Shortcut2": "zorglub" → cette place devient Aucun.
 8. Pareil en français et en anglais (onglet « Shortcuts », « Place 1 (bottom) », « None »…).
 
+## 44. Le défilement démarre plus près du cercle (issue #183)
+
+1. Paramètres, onglet « Défilement » : une ligne « Vitesse de départ » (symbole lecture) sous
+   « Vitesse maximale », 0,5 cran/s au départ, par pas de 0,1.
+2. Une longue page web, choix d'action, « Défilement ». Regarder juste au-dessus ou en dessous
+   du cercle : la page défile lentement tout de suite, sans regarder loin. Plus loin : plus
+   vite, comme avant.
+3. Retour dans le cercle : la page s'arrête en douceur. Regard qui va et vient sur le bord du
+   cercle : pas d'à-coups.
+4. Vitesse de départ 0 : l'ancien comportement (très lent près du cercle). Vitesse de départ 1,
+   puis 2 : le départ est plus vif. Vitesse de départ au-dessus de la vitesse maximale : la page
+   défile à la vitesse maximale partout hors du cercle.
+5. « Défaut » sur l'onglet : de nouveau 0,5. Un ancien fichier de réglages : 0,5.
+6. Pareil en français et en anglais (« Start speed » / « Vitesse de départ »).
+
 ## Installation complète (Setup.exe, accès à l'interface)
 
 Prendre le zip `Prunel-setup-…` de la compilation automatique (page Actions de la pull request,

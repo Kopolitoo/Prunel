@@ -276,6 +276,8 @@
   "setting.dragDuration.help": "Cursor travel, button held down",
   "setting.maxScrollSpeed.name": "Maximum speed",
   "setting.maxScrollSpeed.help": "Reached six circle radii beyond the edge",
+  "setting.startScrollSpeed.name": "Start speed",
+  "setting.startScrollSpeed.help": "As soon as the gaze leaves the circle (0 = very slow start, far from the circle)",
   "setting.scrollInactiveWindows.name": "Scroll inactive windows",
   "setting.scrollInactiveWindows.help": "Windows setting: the wheel goes to the window under the cursor",
   "setting.relativeMouse.name": "Game mouse",
