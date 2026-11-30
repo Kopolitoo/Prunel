@@ -110,6 +110,9 @@ DLL a été trouvée. Comment un utilisateur les récupère : voir le
   `MagnifierBeforeAction` est à `true` dans `settings.json`) ; sortir du
   cercle et de l'icône ramène au mode mouvement. Après un clic, une nouvelle fixation au même
   endroit n'est pas reconnue tant que le regard n'en est pas sorti (pas de clics en rafale).
+  La zone de survol de l'icône est 1,5 fois plus grande que son dessin ; près d'un coin de
+  l'écran, où l'eyetracker est moins précis, elle grandit peu à peu jusqu'à 2,5 fois
+  (`CornerIconZoneFactor`, issue #185), sans prendre de place au cercle.
 - `Modes/ActionChoiceMode` (étape 3) : la zone autour du curseur (carré de 2 × `CircleRadius`) est
   photographiée (`ScreenCapture`), puis affichée agrandie ×2 au centre d'un écran noir, avec une
   croix à la place du curseur. La photo est ronde (`Ui/RoundPhoto`, issue #143) : la capture

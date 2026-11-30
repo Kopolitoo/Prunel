@@ -17,6 +17,10 @@ curseur se place sur le bouton ; on regarde ailleurs, il repart. Avec « Clic di
 continuant à fixer le bouton, un anneau se remplit puis un clic gauche est fait. Le journal note chaque passage en regard fixe et
 chaque clic direct.
 
+Dans un coin de l'écran (par exemple en haut à gauche), fixer un point près du coin : l'icône
+d'options se déclenche aussi quand le regard tombe un peu à côté d'elle (zone jusqu'à 2,5 fois
+l'icône). Au milieu de l'écran, rien ne change. Regarder dans le cercle ne déclenche pas l'icône.
+
 ## 2. Choix d'action
 
 On fixe un fichier dans l'Explorateur, on regarde l'icône d'options, l'écran
