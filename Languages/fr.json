@@ -276,6 +276,8 @@
   "setting.dragDuration.help": "Trajet du curseur, bouton enfoncé",
   "setting.maxScrollSpeed.name": "Vitesse maximale",
   "setting.maxScrollSpeed.help": "Atteinte six rayons de cercle au-delà du bord",
+  "setting.startScrollSpeed.name": "Vitesse de départ",
+  "setting.startScrollSpeed.help": "Dès que le regard sort du cercle (0 = départ très lent, loin du cercle)",
   "setting.scrollInactiveWindows.name": "Défiler les fenêtres inactives",
   "setting.scrollInactiveWindows.help": "Réglage Windows : la molette va à la fenêtre sous le curseur",
   "setting.relativeMouse.name": "Souris du jeu",

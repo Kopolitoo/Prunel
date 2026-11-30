@@ -601,6 +601,20 @@ Needs the Voice Monkey setup of the user guide (skill, routine trigger, Alexa ro
    tracking. In `settings.json`, "Shortcut2": "zorglub" → that place becomes None.
 8. Same in French and English (tab « Raccourcis », « Place 1 (en bas) », « Aucun »…).
 
+## 44. Scroll starts closer to the circle (issue #183)
+
+1. Settings, "Scroll" tab: a "Start speed" row (play symbol) under "Maximum speed", 0.5
+   notches/s at first, by 0.1 steps.
+2. A long web page, action choice, "Scroll". Look just above or below the circle: the page
+   scrolls slowly at once, without having to look far. Further away: faster, as before.
+3. Back inside the circle: the page stops smoothly. Gaze moving back and forth on the circle's
+   edge: no jerks.
+4. Start speed 0: the former behaviour (very slow near the circle). Start speed 1, then 2: the
+   start is livelier. Start speed above the maximum speed: it scrolls at the maximum speed
+   everywhere outside the circle.
+5. "Default" on the tab: 0.5 again. An older settings file: 0.5.
+6. Same in French and English (« Vitesse de départ » / "Start speed").
+
 ## Full installation (Setup.exe, UI access)
 
 Use the `Prunel-setup-…` zip of the automatic build (Actions page of the pull request,

@@ -80,6 +80,7 @@ namespace Prunel
             DoubleClickGap = 200;
 
             MaxScrollSpeed = 5;
+            StartScrollSpeed = 0.5;
             ScrollInactiveWindows = true;
 
             GameSmoothing = 0.16;
@@ -172,6 +173,7 @@ namespace Prunel
             DoubleClickGap = Clamp(DoubleClickGap, 0, 450);
 
             MaxScrollSpeed = Clamp(MaxScrollSpeed, 1, 100);
+            StartScrollSpeed = Clamp(StartScrollSpeed, 0, 10);
 
             GameSmoothing = Clamp(GameSmoothing, 0.01, 1);
             GameSensitivity = Clamp(GameSensitivity, 0.1, 10);
@@ -395,7 +397,8 @@ namespace Prunel
             // value (100 %: no black background, the user's choice). Version 30
             // (HoldReleaseDelay): nothing to fix, it gets its default value (1.5 s). Version 31
             // (OpeningDuration): nothing to fix, it gets its default value (0.4 s). Version 32
-            // (Shortcut1 … Shortcut4): nothing to fix, they get their default value.
+            // (Shortcut1 … Shortcut4): nothing to fix, they get their default value. Version 33
+            // (StartScrollSpeed): nothing to fix, it gets its default value (0.5 notch/s).
 
             FileVersion = CurrentVersion;
             return true;

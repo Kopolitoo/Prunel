@@ -417,6 +417,7 @@ namespace Prunel
             { "setting.androidPauseDuration", "\uE769" },   // pause
             { "setting.dragDuration", "\uE7C9" },   // hand
             { "setting.maxScrollSpeed", "\uE945" },   // lightning
+            { "setting.startScrollSpeed", "\uE768" },   // play
             { "setting.scrollInactiveWindows", "\uE8A7" },   // windows
             { "setting.relativeMouse", "\uE7FC" },   // gamepad
             { "setting.gamepadRelative", "\uE7FC" },   // gamepad
@@ -662,6 +663,9 @@ namespace Prunel
             new SettingsTab("tab.scroll", "\uEC8F",
                 Setting.Number("setting.maxScrollSpeed", "unit.notchesPerSecond", 1,
                                p => p.MaxScrollSpeed, (p, v) => p.MaxScrollSpeed = v),
+                // Speed as soon as the gaze leaves the circle (issue #183).
+                Setting.Number("setting.startScrollSpeed", "unit.notchesPerSecond", 0.1,
+                               p => p.StartScrollSpeed, (p, v) => p.StartScrollSpeed = v),
                 // Windows setting, applied by WheelScroller.
                 Setting.YesOrNo("setting.scrollInactiveWindows",
                                  p => p.ScrollInactiveWindows, (p, v) => p.ScrollInactiveWindows = v,

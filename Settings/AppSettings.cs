@@ -118,8 +118,10 @@ namespace Prunel
         ///      shortcuts column of the menu. Nothing to fix: missing from an older file, they get
         ///      their default value (Applications, Game, Call, Mouse tracking: the column as it
         ///      was).
+        ///  33: issue #183 — StartScrollSpeed (0.5 notch/s). Nothing to fix: missing from an
+        ///      older file, it gets its default value.
         /// </summary>
-        public const int CurrentVersion = 32;
+        public const int CurrentVersion = 33;
 
         /// <summary>Format number of the file, so it can evolve one day without breaking everything.</summary>
         [DataMember(Order = 0)]
@@ -397,11 +399,20 @@ namespace Prunel
 
         /// <summary>
         /// Maximum speed of scroll mode, in wheel notches per second.
-        /// The speed is 0 at the edge of the dead zone (half of [CircleRadius]) and reaches
-        /// 5 by default.
+        /// The speed is [StartScrollSpeed] at the edge of the dead zone (half of [CircleRadius])
+        /// and reaches 5 by default.
         /// </summary>
         [DataMember(Order = 71)]
         public double MaxScrollSpeed { get; set; }
+
+        /// <summary>
+        /// Start speed of scroll mode, in wheel notches per second (issue #183): the speed as
+        /// soon as the gaze leaves the dead zone, so that slow scrolling starts with a small eye
+        /// movement. 0 = the former behaviour (speed 0 at the edge of the dead zone, the gaze
+        /// had to go far before the page moved). Never more than [MaxScrollSpeed].
+        /// </summary>
+        [DataMember(Order = 73)]
+        public double StartScrollSpeed { get; set; }
 
         /// <summary>
         /// Windows setting "Scroll inactive windows when I hover over them". Yes

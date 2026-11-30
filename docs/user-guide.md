@@ -91,6 +91,8 @@ with the button held).
 
 Choose "Scroll" in the action choice. The circle stays in place. Look above, below, left or
 right of it to scroll that way: the further away, the faster. Look inside the circle to stop.
+Just outside the circle, the page already scrolls slowly ("Start speed" in the "Scroll" tab of
+the settings; 0 makes the start very slow, far from the circle).
 "Back" (right edge) ends scrolling; looking off the screen on the right for one second
 does too.
 
