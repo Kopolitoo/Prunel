@@ -24,7 +24,8 @@ défilement, écriture…). Ce guide explique comment s'en servir. Pour l'instal
   sans sauts.
 - **Regard fixe** : quand le regard reste immobile un instant, le cercle se fige, le curseur de
   la souris va sur le point fixé, et une **icône d'options** apparaît à côté du cercle.
-  - Regarder l'icône d'options : le **choix d'action** s'ouvre.
+  - Regarder l'icône d'options : le **choix d'action** s'ouvre. Près des coins de l'écran,
+    où le regard est moins précis, l'icône se déclenche même si le regard tombe un peu à côté.
   - Regarder ailleurs : le cercle suit de nouveau le regard.
   - Avec « Clic direct » activé (onglet « Fixation » des paramètres), garder le regard dans le
     cercle fait un clic gauche.

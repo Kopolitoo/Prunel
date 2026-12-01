@@ -51,6 +51,21 @@ namespace Prunel
         /// </summary>
         private const double IconZoneFactor = 1.5;
 
+        /// <summary>
+        /// Activation zone of the options icon right in a corner of the screen (issue #185):
+        /// there, the eyetracker is less precise and the gaze lands further from where one
+        /// looks. Between the center and the corners, the zone grows gradually from
+        /// [IconZoneFactor] to this value (see CornerWeight). Only the zone grows, not the drawing.
+        /// </summary>
+        private const double CornerIconZoneFactor = 2.5;
+
+        // Corner area, as a fraction of the half screen on each axis (0 = center, 1 = edge):
+        // the zone starts growing when P is beyond [CornerStart] on BOTH axes, and is at its
+        // largest beyond [CornerFull]. At 4K, [CornerFull] = 0.7 means P within 576 px of the
+        // left or right edge AND within 324 px of the top or bottom edge.
+        private const double CornerStart = 0.4;
+        private const double CornerFull = 0.7;
+
         // The fixated point, in screen pixels.
         private readonly double _px;
         private readonly double _py;
@@ -61,6 +76,9 @@ namespace Prunel
         // Center of the options icon, in screen pixels (computed in Enter).
         private double _ix;
         private double _iy;
+
+        // Size factor of the icon's activation zone, for this P (computed in Enter).
+        private double _iconZoneFactor = IconZoneFactor;
 
         // Chosen zone, and "candidate" zone seen on the last measures.
         private Zone _zone = Zone.Circle;
@@ -98,6 +116,8 @@ namespace Prunel
             }
 
             PlaceIcon(p.CircleRadiusPx, p.IconSizePx);
+            _iconZoneFactor = IconZoneFactor
+                + (CornerIconZoneFactor - IconZoneFactor) * CornerWeight();
 
             // The gaze is fixated: the cursor joins it now.
             PlaceCursor();
@@ -282,14 +302,30 @@ namespace Prunel
             _iy = Clamp(_py + directionY * offset, size / 2, height - size / 2);
         }
 
+        /// <summary>
+        /// How much P is in a corner of the screen: 0 in the middle and along the middle of the
+        /// edges, 1 right in a corner. On each axis, the distance from the screen center is
+        /// measured as a fraction of the half screen; the smaller of the two counts (a corner
+        /// is near an edge on both axes). It goes linearly from 0 at [CornerStart] to 1 at
+        /// [CornerFull].
+        /// </summary>
+        private double CornerWeight()
+        {
+            double halfWidth = Manager.ScreenWidth / 2;
+            double halfHeight = Manager.ScreenHeight / 2;
+            double fromCenterX = Math.Abs(_px - halfWidth) / halfWidth;
+            double fromCenterY = Math.Abs(_py - halfHeight) / halfHeight;
+            double nearCorner = Math.Min(fromCenterX, fromCenterY);
+            return Clamp((nearCorner - CornerStart) / (CornerFull - CornerStart), 0, 1);
+        }
+
         /// <summary>Which zone is this gaze point in?</summary>
         private Zone ZoneOf(double x, double y, AppSettings p)
         {
             // The activation zone of the icon is a square [IconZoneFactor] times larger than
             // the drawn icon. It overlaps the circle a bit, near the corner touching it: there,
             // the icon wins (it is tested first).
-            double halfSide = p.IconSizePx * IconZoneFactor / 2;
-            if (Math.Abs(x - _ix) <= halfSide && Math.Abs(y - _iy) <= halfSide)
+            if (InIconSquare(x, y, p.IconSizePx * IconZoneFactor))
             {
                 return Zone.Icon;
             }
@@ -301,7 +337,21 @@ namespace Prunel
                 return Zone.Circle;
             }
 
+            // Near a corner, the zone is larger ([_iconZoneFactor]). This extra part is tested
+            // after the circle: it never takes space from the circle.
+            if (InIconSquare(x, y, p.IconSizePx * _iconZoneFactor))
+            {
+                return Zone.Icon;
+            }
+
             return Zone.Outside;
+        }
+
+        /// <summary>Is the point in the square of this side, centered on the icon?</summary>
+        private bool InIconSquare(double x, double y, double side)
+        {
+            double halfSide = side / 2;
+            return Math.Abs(x - _ix) <= halfSide && Math.Abs(y - _iy) <= halfSide;
         }
 
         /// <summary>

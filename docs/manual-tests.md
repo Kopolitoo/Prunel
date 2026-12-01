@@ -15,6 +15,10 @@ goes to the button; look elsewhere, it moves again. With "Direct click" on ("Fix
 gaze on the button fills a ring, then a left click is made. The log notes each switch to fixed
 gaze and each direct click.
 
+In a corner of the screen (for example top left), stare at a point near the corner: the options
+icon also triggers when the gaze lands a little beside it (zone up to 2.5 times the icon). In the
+middle of the screen, nothing changes. Looking inside the circle does not trigger the icon.
+
 ## 2. Action choice
 
 Stare at a file in File Explorer, look at the options icon, the black screen shows

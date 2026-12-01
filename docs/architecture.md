@@ -103,6 +103,9 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
   `MagnifierBeforeAction` is `true` in `settings.json`); leaving the circle and the icon goes
   back to movement mode. After a click, a new fixation at the same place is not recognised until
   the gaze has left it (no bursts of clicks).
+  The hover zone of the icon is 1.5 times larger than its drawing; near a corner of the screen,
+  where the eyetracker is less precise, it grows gradually up to 2.5 times
+  (`CornerIconZoneFactor`, issue #185), without taking space from the circle.
 - `Modes/ActionChoiceMode` (step 3): the area around the cursor (a square of 2 × `CircleRadius`)
   is captured (`ScreenCapture`), then shown enlarged ×2 in the middle of a black screen, with a
   cross in place of the cursor. The photo is round (`Ui/RoundPhoto`, issue #143): the capture

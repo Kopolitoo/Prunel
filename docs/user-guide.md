@@ -21,7 +21,8 @@ type…). This guide explains how to use it. To install it, see the [README](../
   jumps.
 - **Fixed gaze**: when your gaze stays still for a moment, the circle freezes, the mouse cursor
   goes to the point you stared at, and an **options icon** appears next to the circle.
-  - Look at the options icon: the **action choice** opens.
+  - Look at the options icon: the **action choice** opens. Near the corners of the screen,
+    where the gaze is less precise, the icon triggers even if the gaze lands a little beside it.
   - Look elsewhere: the circle follows your gaze again.
   - With "Direct click" on ("Fixation" tab of the settings), keeping your gaze inside the circle
     makes a left click.
