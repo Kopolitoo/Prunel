@@ -39,6 +39,13 @@ namespace Prunel
         /// <summary>Starts the source. Never throws: on failure, IsRunning stays false.</summary>
         void Start();
 
+        /// <summary>
+        /// Stops the source then starts it again, as at Prunel's startup. Used when no measure
+        /// arrives any more, for example after the eyetracker calibration (issue #187).
+        /// Never throws.
+        /// </summary>
+        void Reconnect();
+
         /// <summary>Latest known gaze position (screen pixels).</summary>
         void GetLatest(out double x, out double y);
 

@@ -91,10 +91,12 @@ namespace Prunel
 
         public override void Dispose()
         {
+            _stream = null;
             if (_host != null)
             {
-                _host.Dispose();
+                IDisposable host = _host;
                 _host = null;
+                host.Dispose();
             }
         }
     }

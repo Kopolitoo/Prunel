@@ -677,6 +677,26 @@ jeton).
 5. « Défaut » sur l'onglet : de nouveau 0,5. Un ancien fichier de réglages : 0,5.
 6. Pareil en français et en anglais (« Start speed » / « Vitesse de départ »).
 
+## 45. Le regard revient après la calibration (issue #187)
+
+1. Paramètres, onglet « Outils », « Calibration ». Quitter la calibration après quelques
+   secondes. De retour dans Prunel : le cercle suit de nouveau le regard en quelques secondes,
+   sans pause automatique. Journal : « Calibration: tool window "…" (programme) »,
+   « Calibration: tool closed, back to movement mode », « Gaze: reconnecting to the eyetracker
+   (end of calibration) », « Gaze: connected ».
+2. Pareil avec une calibration complète, jusqu'au bout : même résultat.
+3. Un jeu ou une autre fenêtre ouverte derrière les paramètres au lancement de la
+   calibration : elle n'est pas prise pour l'outil (le journal nomme la vraie fenêtre de
+   calibration).
+4. Fermer les yeux ou tourner la tête 15 s en mode mouvement : après 8 s le journal note
+   « Gaze: reconnecting… (no measure for 8 s, attempt 1) ». Revenir : le regard marche,
+   « Gaze: measures back after 1 reconnection(s) ». Le bouton « Reprendre » de la pause
+   automatique fonctionne.
+5. Prunel en marche, n'importe quel mode (paramètres ouverts, pause…) : relancer Prunel
+   (raccourci ou commande vocale). Pas de deuxième Prunel ; celui qui tourne revient au mode
+   mouvement et le journal note « Second launch of Prunel: repairing (gaze reconnected,
+   movement mode) ».
+
 ## Installation complète (Setup.exe, accès à l'interface)
 
 Prendre le zip `Prunel-setup-…` de la compilation automatique (page Actions de la pull request,

@@ -224,7 +224,14 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
   overlay, this window accepts the mouse and the keyboard. `IGazeTarget` lets the `ButtonAimer`
   aim at its targets.
 - Single instance (step 7, `App`): if Prunel is already running, a second start closes at once,
-  without showing anything, and notes it in the log.
+  without showing anything, and notes it in the log. Since issue #187, it first sets a named
+  `EventWaitHandle` ("Local\Prunel-Repair"); the running Prunel waits for it on a background
+  thread and repairs itself (`RepairFromSecondLaunch`: buttons and keys released, gaze
+  reconnected, movement mode, overlay to the front).
+- Gaze watchdog (issue #187, `ModeManager.WatchGazeSilence`): no measure for 8 s (outside
+  calibration mode) → `IGazeSource.Reconnect` (Dispose then Start, as at startup), again after
+  10, 20, 30 s, then every minute, every five minutes after ten attempts. Only "reconnecting"
+  and "measures back" are logged, never a position.
 - `WindowsStartup` (step 7): the `StartWithWindows` option (General tab) adds Prunel to the
   Windows startup list (registry, `HKEY_CURRENT_USER\...\Run`), without administrator rights:
   administrator windows still ignore its clicks.
@@ -308,7 +315,10 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
 - `Modes/CalibrationMode` and `Calibration` (step 4): "Calibration" button of the "Tools" tab of
   the settings (with "Diagnostic"). They start the eyetracker calibration tool and wait for its
   window to close before going back to movement mode. The exact name of the command could not be
-  checked: the log notes what was found and tried.
+  checked: the log notes what was found and tried. Since issue #187, the windows shown before the
+  start are noted (`EnumWindows`): the tool's window is a NEW window that becomes active, and
+  calibration ends when the tool's program shows no new window any more; then the gaze is
+  reconnected.
 - `KeyboardHook` (step 4): the **Escape** key goes back to movement mode from any mode, for the
   caregiver. The key also reaches the active program normally. Since step 12, in movement mode,
   it closes the gaze keyboard; the "Esc" key of the gaze keyboard, simulated by Prunel, is

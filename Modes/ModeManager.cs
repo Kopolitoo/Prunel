@@ -57,6 +57,11 @@ namespace Prunel
         // (or a mode without automatic pause).
         private double _lostStartMs = -1;
 
+        // Gaze watchdog (see WatchGazeSilence, issue #187): number of reconnections made since
+        // the last measure, and time (ms) of the next attempt (-1 = gaze present).
+        private int _reconnections;
+        private double _nextReconnectionMs = -1;
+
         // For the log: the gaze situation at the previous tick (see NoteGazePosition).
         // Only the situation is logged, never the gaze coordinates.
         private string _gazeSituation = "";
@@ -263,6 +268,9 @@ namespace Prunel
 
             try
             {
+                // No measure for a long time: reconnect to the eyetracker (issue #187).
+                WatchGazeSilence(state);
+
                 // Does the menu open? If so, the current mode is not updated on this tick.
                 if (WatchMenu(state))
                 {
@@ -354,6 +362,73 @@ namespace Prunel
                 return true;
             }
             return false;
+        }
+
+        /// <summary>
+        /// Gaze watchdog (issue #187). After the eyetracker calibration, the measures sometimes
+        /// stop for good: the gaze is lost, the automatic pause shows its "Resume" button, and
+        /// nothing can be done with the eyes any more. So when NO measure has arrived for
+        /// [FirstReconnectionMs], Prunel reconnects to the eyetracker by itself (as at startup),
+        /// then tries again, less and less often, as long as nothing comes back.
+        ///
+        /// The eyetracker also sends nothing when nobody is in front of it (eyes closed, head
+        /// turned): then a reconnection does no harm, it only costs a few milliseconds.
+        /// Not during calibration mode: the calibration tool uses the eyetracker.
+        /// </summary>
+        private void WatchGazeSilence(GazeState state)
+        {
+            bool silent = Gaze.MsSinceLastSample > FirstReconnectionMs;
+            if (!silent || CurrentMode is CalibrationMode)
+            {
+                if (_reconnections > 0 && !silent)
+                {
+                    App.Log("Gaze: measures back after " + _reconnections + " reconnection(s)");
+                }
+                _reconnections = 0;
+                _nextReconnectionMs = -1;
+                return;
+            }
+
+            if (_nextReconnectionMs < 0)
+            {
+                _nextReconnectionMs = state.NowMs;
+            }
+            if (state.NowMs < _nextReconnectionMs)
+            {
+                return;
+            }
+
+            _reconnections++;
+            ReconnectGaze("no measure for " + Math.Round(Gaze.MsSinceLastSample / 1000.0) +
+                          " s, attempt " + _reconnections);
+            _nextReconnectionMs = state.NowMs + NextReconnectionDelayMs(_reconnections);
+        }
+
+        /// <summary>No measure for this long (ms) → first reconnection.</summary>
+        private const double FirstReconnectionMs = 8000;
+
+        /// <summary>
+        /// Wait before the next attempt: 10 s, 20 s, 30 s, then every minute, then every five
+        /// minutes after ten attempts (someone who has left the computer for a long time).
+        /// </summary>
+        private static double NextReconnectionDelayMs(int attempts)
+        {
+            if (attempts <= 3)
+            {
+                return attempts * 10000.0;
+            }
+            return attempts <= 10 ? 60000.0 : 300000.0;
+        }
+
+        /// <summary>
+        /// Reconnects to the eyetracker now (see IGazeSource.Reconnect). reason: for the log.
+        /// Called by the gaze watchdog, at the end of the calibration, and when Prunel is
+        /// launched a second time (see App.RepairFromSecondLaunch).
+        /// </summary>
+        public void ReconnectGaze(string reason)
+        {
+            App.Log("Gaze: reconnecting to the eyetracker (" + reason + ")");
+            Gaze.Reconnect();
         }
 
         /// <summary>

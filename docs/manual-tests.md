@@ -619,6 +619,22 @@ Needs the Voice Monkey setup of the user guide (skill, routine trigger, Alexa ro
 5. "Default" on the tab: 0.5 again. An older settings file: 0.5.
 6. Same in French and English (« Vitesse de départ » / "Start speed").
 
+## 45. Gaze back after the calibration (issue #187)
+
+1. Settings, "Tools" tab, "Calibration". Quit the calibration after a few seconds. Back in
+   Prunel: the circle follows the gaze again within a few seconds, without the automatic pause.
+   Log: "Calibration: tool window "…" (program)", "Calibration: tool closed, back to movement
+   mode", "Gaze: reconnecting to the eyetracker (end of calibration)", "Gaze: connected".
+2. Same with a full calibration, to the end: same result.
+3. A game or another window open behind the settings when starting the calibration: it is
+   not taken for the tool (the log names the real calibration window).
+4. Close the eyes or turn the head for 15 s in movement mode: after 8 s the log notes
+   "Gaze: reconnecting… (no measure for 8 s, attempt 1)". Look back: the gaze works,
+   "Gaze: measures back after 1 reconnection(s)". The automatic pause "Resume" button works.
+5. Prunel running, any mode (settings open, pause…): start Prunel again (shortcut or voice
+   command). No second Prunel; the running one goes back to movement mode and the log notes
+   "Second launch of Prunel: repairing (gaze reconnected, movement mode)".
+
 ## Full installation (Setup.exe, UI access)
 
 Use the `Prunel-setup-…` zip of the automatic build (Actions page of the pull request,

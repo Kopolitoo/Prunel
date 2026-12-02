@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
 using System.Windows;
 
@@ -478,10 +479,11 @@ namespace Prunel
         /// behind. So we first HIDE the settings window (Hide: it still exists, it is simply
         /// no longer shown).
         ///
-        /// Then, as from the menu bar, we note the active window BEFORE starting the tool:
-        /// calibration mode will recognize the tool's window, which will be the next one to
-        /// become active (see CalibrationMode). By hiding ours, Windows made another window
-        /// active (the previous application): that is the one we note.
+        /// Then we note all the windows shown BEFORE starting the tool: calibration mode
+        /// will recognize the tool's window, a NEW window that becomes active (see
+        /// CalibrationMode, issue #187). By hiding ours, Windows makes another window active
+        /// (the previous application, a game...): it is in the list, so it is not taken for
+        /// the tool.
         ///
         /// If starting fails, the window is shown again with the message.
         /// </summary>
@@ -493,13 +495,13 @@ namespace Prunel
             }
             App.LogDetail("Settings: calibration");
             _window.Hide();
-            IntPtr previousWindow = NativeMethods.GetForegroundWindow();
+            HashSet<IntPtr> shownBefore = CalibrationMode.WindowsShown();
 
             string message;
             if (Calibration.Launch(Manager.Gaze, out message))
             {
                 // Quit() will close the settings window (already hidden).
-                Manager.ChangeMode(new CalibrationMode(previousWindow));
+                Manager.ChangeMode(new CalibrationMode(shownBefore));
             }
             else
             {
