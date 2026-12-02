@@ -172,6 +172,7 @@ namespace Prunel
             _tab = num;
             _confirmation = false;
             _quitConfirmation = false;
+            _calibrationConfirmation = false;
             _profileToConfirm = null;
             _dictionaryToConfirm = null;
             _message = null;
@@ -215,6 +216,32 @@ namespace Prunel
         private void RequestQuit()
         {
             _quitConfirmation = true;
+            Build();
+        }
+
+        /// <summary>
+        /// "Calibration" button of the "Outils" tab: shows the question first (issue #187). A
+        /// calibration started by mistake then quit before its end can leave the eyetracker
+        /// without gaze until the computer restarts.
+        /// </summary>
+        private void RequestCalibration()
+        {
+            _calibrationConfirmation = true;
+            Build();
+        }
+
+        /// <summary>"Oui" to "Lancer la calibration ?": the mode starts it.</summary>
+        private void ConfirmCalibration()
+        {
+            _calibrationConfirmation = false;
+            Build();
+            Notify(CalibrationRequested);
+        }
+
+        /// <summary>"Non" to "Lancer la calibration ?": back to the "Outils" tab.</summary>
+        private void CancelCalibration()
+        {
+            _calibrationConfirmation = false;
             Build();
         }
 

@@ -252,8 +252,11 @@ repeat) or a yes / no switch. Changes apply at once and are saved.
   button.
 - **Tools** tab: **Calibration** (starts the eyetracker calibration) and **Diagnostic** (shows
   the gaze and the cursor live, and how steady the gaze is at the top, middle and bottom of the
-  screen; nothing is saved). When the calibration closes, finished or quit, Prunel reconnects
-  to the eyetracker and goes back to movement mode by itself.
+  screen; nothing is saved). Calibration first asks "Start the eyetracker calibration?" (Yes /
+  No): quitting a calibration before its end can block the gaze until the computer restarts
+  (a limit of the eyetracker, seen on the PCEye 5), so only start it to complete it. When the
+  calibration closes, Prunel reconnects to the eyetracker and goes back to movement mode by
+  itself.
 - **About** tab: the installed version, and two buttons that open the Prunel **website** and
   this **user guide** in the browser (Prunel then goes back to movement mode).
 

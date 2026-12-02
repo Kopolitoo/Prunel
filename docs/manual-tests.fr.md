@@ -679,9 +679,14 @@ jeton).
 
 ## 45. Le regard revient après la calibration (issue #187)
 
-1. Paramètres, onglet « Outils », « Calibration ». Quitter la calibration après quelques
-   secondes. De retour dans Prunel : le cercle suit de nouveau le regard en quelques secondes,
-   sans pause automatique. Journal : « Calibration: tool window "…" (programme) »,
+0. Paramètres, onglet « Outils », « Calibration » : la question « Lancer la calibration de
+   l'eyetracker ? » avec son avertissement, « Non » à gauche et « Oui » à droite, bien sous le
+   bouton Calibration. Garder le regard où était le bouton ne fait rien. « Non » → retour à
+   l'onglet Outils. Pareil en anglais.
+1. Paramètres, onglet « Outils », « Calibration », « Oui ». Quitter la calibration après
+   quelques secondes (le 02/12/2026 sur le PCEye 5 : l'eyetracker n'envoyait ensuite plus rien
+   jusqu'au redémarrage, quoi que fasse Prunel ; garder une commande vocale pour redémarrer).
+   Si l'eyetracker envoie bien : le cercle suit de nouveau le regard en quelques secondes. Journal : « Calibration: tool window "…" (programme) »,
    « Calibration: tool closed, back to movement mode », « Gaze: reconnecting to the eyetracker
    (end of calibration) », « Gaze: connected ».
 2. Pareil avec une calibration complète, jusqu'au bout : même résultat.

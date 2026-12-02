@@ -621,8 +621,14 @@ Needs the Voice Monkey setup of the user guide (skill, routine trigger, Alexa ro
 
 ## 45. Gaze back after the calibration (issue #187)
 
-1. Settings, "Tools" tab, "Calibration". Quit the calibration after a few seconds. Back in
-   Prunel: the circle follows the gaze again within a few seconds, without the automatic pause.
+0. Settings, "Tools" tab, "Calibration": the question "Start the eyetracker calibration?" with
+   its warning, "No" on the left and "Yes" on the right, well below the Calibration button.
+   Keeping the gaze where the button was does nothing. "No" → back to the Tools tab. Same in
+   French.
+1. Settings, "Tools" tab, "Calibration", "Yes". Quit the calibration after a few seconds
+   (2026-12-02 on the PCEye 5: the eyetracker then sent nothing until a restart, whatever
+   Prunel did; keep a voice command to restart). If the eyetracker does send: the circle
+   follows the gaze again within a few seconds.
    Log: "Calibration: tool window "…" (program)", "Calibration: tool closed, back to movement
    mode", "Gaze: reconnecting to the eyetracker (end of calibration)", "Gaze: connected".
 2. Same with a full calibration, to the end: same result.

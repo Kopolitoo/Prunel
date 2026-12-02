@@ -274,8 +274,11 @@ sont enregistrés.
   « Quitter ».
 - Onglet **Outils** : **Calibration** (lance la calibration de l'eyetracker) et **Diagnostic**
   (montre le regard et le curseur en direct, et la stabilité du regard en haut, au milieu et en
-  bas de l'écran ; rien n'est enregistré). Quand la calibration se ferme, terminée ou
-  abandonnée, Prunel se reconnecte à l'eyetracker et revient seul au mode mouvement.
+  bas de l'écran ; rien n'est enregistré). Calibration demande d'abord « Lancer la calibration
+  de l'eyetracker ? » (Oui / Non) : quitter une calibration avant la fin peut bloquer le regard
+  jusqu'au redémarrage de l'ordinateur (une limite de l'eyetracker, vue sur le PCEye 5), donc ne
+  la lancer que pour la faire jusqu'au bout. Quand la calibration se ferme, Prunel se reconnecte
+  à l'eyetracker et revient seul au mode mouvement.
 - Onglet **À propos** : la version installée, et deux boutons qui ouvrent le **site web** de
   Prunel et ce **guide d'utilisation** dans le navigateur (Prunel revient alors au mode
   mouvement).
