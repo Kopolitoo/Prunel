@@ -369,6 +369,17 @@ namespace Prunel
         [DllImport("user32.dll", CharSet = CharSet.Unicode)]
         internal static extern int GetWindowText(IntPtr window, System.Text.StringBuilder text, int maxCount);
 
+        /// <summary>Function called by EnumWindows for each top-level window; return true to go on.</summary>
+        internal delegate bool EnumWindowsCallback(IntPtr window, IntPtr data);
+
+        /// <summary>
+        /// Lists all top-level windows (one call of the callback per window). Used to note the
+        /// windows already shown before the calibration tool starts (issue #187).
+        /// </summary>
+        [DllImport("user32.dll")]
+        [return: MarshalAs(UnmanagedType.Bool)]
+        internal static extern bool EnumWindows(EnumWindowsCallback callback, IntPtr data);
+
         // ───────────────────────── Window under the cursor (scrolling) ─────────────────────────
         //
         // When entering scroll mode, Prunel makes the window under the aimed point active:

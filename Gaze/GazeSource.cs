@@ -1,3 +1,4 @@
+using System;
 using System.Diagnostics;
 
 namespace Prunel
@@ -81,6 +82,23 @@ namespace Prunel
         public abstract void Start();
 
         public abstract void Dispose();
+
+        /// <summary>
+        /// Stops the source then starts it again (see IGazeSource.Reconnect). "virtual": a
+        /// source can do it in its own way; by default, Dispose then Start.
+        /// </summary>
+        public virtual void Reconnect()
+        {
+            try
+            {
+                Dispose();
+            }
+            catch (Exception ex)
+            {
+                App.Log("Gaze: error while disconnecting: " + ex.Message);
+            }
+            Start();
+        }
 
         /// <summary>
         /// To call for each new measure (from any thread): stores the position, counts the

@@ -236,7 +236,15 @@ DLL a été trouvée. Comment un utilisateur les récupère : voir le
   changement est appliqué tout de suite et enregistré. Contrairement au calque, cette fenêtre
   accepte la souris et le clavier. `IGazeTarget` permet au `ButtonAimer` de viser ses cibles.
 - Instance unique (étape 7, `App`) : si Prunel tourne déjà, un deuxième lancement se ferme
-  aussitôt, sans rien afficher, et le note dans le journal.
+  aussitôt, sans rien afficher, et le note dans le journal. Depuis l'issue #187, il active
+  d'abord un `EventWaitHandle` nommé (« Local\Prunel-Repair ») ; le Prunel en cours l'attend
+  sur un fil d'arrière-plan et se répare (`RepairFromSecondLaunch` : boutons et touches
+  relâchés, regard reconnecté, mode mouvement, calque au premier plan).
+- Surveillance du regard (issue #187, `ModeManager.WatchGazeSilence`) : aucune mesure pendant
+  8 s (hors mode calibration) → `IGazeSource.Reconnect` (Dispose puis Start, comme au
+  démarrage), puis de nouveau après 10, 20, 30 s, ensuite chaque minute, et toutes les cinq
+  minutes après dix essais. Le journal note seulement « reconnexion » et « retour des
+  mesures », jamais une position.
 - `WindowsStartup` (étape 7) : l'option `StartWithWindows` (onglet Général) inscrit Prunel
   dans la liste de démarrage de Windows (registre, `HKEY_CURRENT_USER\...\Run`), sans droits
   d'administrateur : les fenêtres administrateur continuent d'ignorer ses clics.
@@ -326,7 +334,11 @@ DLL a été trouvée. Comment un utilisateur les récupère : voir le
   « Outils » des paramètres (avec « Diagnostic » ; tous deux étaient dans la barre de menu avant
   le 29/10/2026). Lancent l'outil de calibration de l'eyetracker
   et attendent la fermeture de sa fenêtre pour revenir au mode mouvement. Le nom exact de la
-  commande n'a pas pu être vérifié : le journal note ce qui a été trouvé et essayé.
+  commande n'a pas pu être vérifié : le journal note ce qui a été trouvé et essayé. Depuis
+  l'issue #187, les fenêtres affichées avant le lancement sont notées (`EnumWindows`) : la
+  fenêtre de l'outil est une NOUVELLE fenêtre qui devient active, et la calibration se termine
+  quand le programme de l'outil n'affiche plus aucune nouvelle fenêtre ; le regard est alors
+  reconnecté.
 - `KeyboardHook` (étape 4) : la touche **Échap** ramène au mode mouvement depuis n'importe quel
   mode, pour l'aidant. La touche arrive aussi normalement au programme actif. Depuis l'étape 12,
   en mode mouvement, elle ferme le clavier au regard ; la touche « Esc » du clavier au regard,

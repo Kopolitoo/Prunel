@@ -174,6 +174,8 @@
   "settings.icons.configure": "Configurer les icônes",
   "settings.tools.help": "Calibration : lance l'outil de calibration de l'eyetracker ; Prunel revient en mode mouvement quand il se ferme. Diagnostic : ouvre la fenêtre qui suit le regard et le curseur.",
   "settings.tools.calibration": "Calibration",
+  "settings.tools.calibrationQuestion": "Lancer la calibration de l'eyetracker ?",
+  "settings.tools.calibrationWarning": "Attention : quitter la calibration avant la fin peut bloquer le regard jusqu'au redémarrage de l'ordinateur. Ne la lancez que pour la faire jusqu'au bout.",
   "settings.tools.diagnostic": "Diagnostic",
   "settings.about.version": "Version {0}",
   "settings.about.help": "Logiciel libre et gratuit pour commander l'ordinateur avec le regard. Les boutons ouvrent le site et le guide d'utilisation dans le navigateur ; Prunel revient alors en mode mouvement.",

@@ -58,6 +58,10 @@ namespace Prunel
             {
                 BuildQuitConfirmation();
             }
+            else if (_calibrationConfirmation)
+            {
+                BuildCalibrationConfirmation();
+            }
             else if (_confirmation)
             {
                 BuildConfirmation(tab);
@@ -702,7 +706,7 @@ namespace Prunel
             Place(texts, LeftContent, TopRow + 20);
 
             AddTarget(LeftContent + 290, 340, 560, 120, BigButton("\uE890", Texts.Get("settings.tools.calibration")),
-                         () => Notify(CalibrationRequested), false, false);
+                         RequestCalibration, false, false);
             AddTarget(LeftContent + 290, 660, 560, 120, BigButton("\uE9D9", Texts.Get("settings.tools.diagnostic")),
                          () => Notify(DiagnosticRequested), false, false);
 
@@ -911,6 +915,30 @@ namespace Prunel
 
             AddTarget(640, 480, 300, SideButton, Word(Texts.Get("common.yes"), 42), () => Notify(QuitRequested), false, false);
             AddTarget(1040, 480, 300, SideButton, Word(Texts.Get("common.no"), 42), CancelQuit, false, false);
+        }
+
+        /// <summary>
+        /// The question "Lancer la calibration ?" (issue #187), with a warning: quitting the
+        /// calibration before its end can block the gaze until the computer restarts.
+        /// The "Oui" / "Non" buttons are well below the "Calibration" button (340 to 460), so
+        /// that keeping the gaze where it was never confirms.
+        /// </summary>
+        private void BuildCalibrationConfirmation()
+        {
+            StackPanel texts = new StackPanel();
+            TextBlock question = Text(Texts.Get("settings.tools.calibrationQuestion"), 40, White, true);
+            question.TextWrapping = TextWrapping.Wrap;
+            question.Width = 1140;
+            texts.Children.Add(question);
+            TextBlock warning = Text(Texts.Get("settings.tools.calibrationWarning"), 28, Soft, false);
+            warning.TextWrapping = TextWrapping.Wrap;
+            warning.Width = 1140;
+            warning.Margin = new Thickness(0, 20, 0, 0);
+            texts.Children.Add(warning);
+            Place(texts, LeftContent, 300);
+
+            AddTarget(640, 700, 300, SideButton, Word(Texts.Get("common.no"), 42), CancelCalibration, false, false);
+            AddTarget(1140, 700, 300, SideButton, Word(Texts.Get("common.yes"), 42), ConfirmCalibration, false, false);
         }
     }
 }

@@ -147,6 +147,9 @@ namespace Prunel
         // True during the question "Quitter Prunel ?" ("Général" tab).
         private bool _quitConfirmation;
 
+        // True during the question "Lancer la calibration ?" ("Outils" tab, issue #187).
+        private bool _calibrationConfirmation;
+
         // A message shown in the "Outils" tab (for example "Calibration impossible…") or
         // "Profils" ("Profil chargé…"), or null. Cleared when the tab changes.
         private string _message;

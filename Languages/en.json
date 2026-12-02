@@ -174,6 +174,8 @@
   "settings.icons.configure": "Configure the icons",
   "settings.tools.help": "Calibration: starts the eyetracker calibration tool; Prunel goes back to movement mode when it closes. Diagnostic: opens the window that follows the gaze and the cursor.",
   "settings.tools.calibration": "Calibration",
+  "settings.tools.calibrationQuestion": "Start the eyetracker calibration?",
+  "settings.tools.calibrationWarning": "Warning: quitting the calibration before its end can block the gaze until the computer restarts. Only start it to complete it.",
   "settings.tools.diagnostic": "Diagnostic",
   "settings.about.version": "Version {0}",
   "settings.about.help": "Free and open-source software to control the computer with the eyes. The buttons open the website and the user guide in the browser; Prunel then goes back to movement mode.",

@@ -274,7 +274,11 @@ sont enregistrés.
   « Quitter ».
 - Onglet **Outils** : **Calibration** (lance la calibration de l'eyetracker) et **Diagnostic**
   (montre le regard et le curseur en direct, et la stabilité du regard en haut, au milieu et en
-  bas de l'écran ; rien n'est enregistré).
+  bas de l'écran ; rien n'est enregistré). Calibration demande d'abord « Lancer la calibration
+  de l'eyetracker ? » (Oui / Non) : quitter une calibration avant la fin peut bloquer le regard
+  jusqu'au redémarrage de l'ordinateur (une limite de l'eyetracker, vue sur le PCEye 5), donc ne
+  la lancer que pour la faire jusqu'au bout. Quand la calibration se ferme, Prunel se reconnecte
+  à l'eyetracker et revient seul au mode mouvement.
 - Onglet **À propos** : la version installée, et deux boutons qui ouvrent le **site web** de
   Prunel et ce **guide d'utilisation** dans le navigateur (Prunel revient alors au mode
   mouvement).
@@ -285,7 +289,12 @@ sont enregistrés.
   dit à un logiciel de reconnaissance vocale (comme Dragon) aussi. Pendant le défilement ou
   quand le clavier au regard est ouvert, Prunel garde Échap pour lui : les autres logiciels ne
   le reçoivent pas.
-- Lancer Prunel une deuxième fois ne fait rien : il tourne déjà.
+- Si le regard ne fait plus rien bouger (aucune mesure pendant 8 secondes, par exemple après
+  une calibration), Prunel se reconnecte seul à l'eyetracker, puis réessaie, de moins en moins
+  souvent, jusqu'au retour du regard.
+- Lancer Prunel une deuxième fois (raccourci, commande vocale…) n'ouvre pas un deuxième
+  Prunel : cela répare celui qui tourne. Il se reconnecte à l'eyetracker et revient au mode
+  mouvement, comme avec Échap. Pratique quand le regard est bloqué.
 - « Démarrer avec Windows » (onglet « Général ») lance Prunel automatiquement.
 
 ## Fichiers sur l'ordinateur

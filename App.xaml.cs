@@ -44,6 +44,16 @@ namespace Prunel
         private bool _extraInstance;
 
         /// <summary>
+        /// The "repair" signal (issue #187). An EventWaitHandle is a named Windows object that
+        /// one program can "set" and another one can wait for. A second Prunel sets it before
+        /// closing; the running Prunel, which waits for it, then repairs itself (see
+        /// RepairFromSecondLaunch). So launching Prunel again (by voice, with a shortcut...) is
+        /// a way out when the gaze no longer works.
+        /// </summary>
+        private const string RepairSignalName = "Local\\Prunel-Repair";
+        private EventWaitHandle _repairSignal;
+
+        /// <summary>
         /// Called by WPF when the program starts.
         /// </summary>
         protected override void OnStartup(StartupEventArgs e)
@@ -58,7 +68,8 @@ namespace Prunel
             if (!isFirst)
             {
                 _extraInstance = true;
-                Log("Second launch of Prunel: an instance is already running, closing");
+                Log("Second launch of Prunel: an instance is already running, asking it to repair itself, closing");
+                AskRunningPrunelToRepair();
                 Shutdown();
                 return;
             }
@@ -136,6 +147,88 @@ namespace Prunel
             // no longer match the text (issue #96).
             _keyboard.OtherKeyPressed += () => _modes.Keyboard.ForgetAfterOutsideInput();
             _keyboard.Install();
+
+            // A second launch of Prunel repairs this one (issue #187).
+            WaitForRepairSignal();
+        }
+
+        /// <summary>
+        /// Second Prunel: sets the "repair" signal of the running Prunel (see
+        /// RepairSignalName). If it does not exist (older version running), nothing happens.
+        /// </summary>
+        private static void AskRunningPrunelToRepair()
+        {
+            try
+            {
+                using (EventWaitHandle signal = EventWaitHandle.OpenExisting(RepairSignalName))
+                {
+                    signal.Set();
+                }
+            }
+            catch (Exception ex)
+            {
+                Log("Second launch of Prunel: repair signal not sent: " + ex.Message);
+            }
+        }
+
+        /// <summary>
+        /// Creates the "repair" signal and waits for it on a separate thread (waiting on the
+        /// interface thread would freeze Prunel). "IsBackground": this thread does not keep
+        /// the program alive when it closes. When the signal comes, the repair is done on the
+        /// interface thread (Dispatcher.BeginInvoke), like everything that touches the modes.
+        /// </summary>
+        private void WaitForRepairSignal()
+        {
+            try
+            {
+                _repairSignal = new EventWaitHandle(false, EventResetMode.AutoReset, RepairSignalName);
+            }
+            catch (Exception ex)
+            {
+                Log("Repair signal unavailable: " + ex.Message);
+                return;
+            }
+
+            Thread watcher = new Thread(() =>
+            {
+                try
+                {
+                    while (_repairSignal.WaitOne())
+                    {
+                        Dispatcher.BeginInvoke(new Action(RepairFromSecondLaunch));
+                    }
+                }
+                catch (Exception)
+                {
+                    // The signal was closed (Prunel is stopping): the thread ends.
+                }
+            });
+            watcher.IsBackground = true;
+            watcher.Name = "Prunel repair signal";
+            watcher.Start();
+        }
+
+        /// <summary>
+        /// Prunel was launched a second time (issue #187): the user may be stuck without gaze
+        /// (for example after the calibration). As with the Escape key, the mouse buttons and
+        /// the Ctrl, Shift, Alt keys are released and Prunel returns to movement mode; in
+        /// addition, it reconnects to the eyetracker and brings its overlay back to the front.
+        /// </summary>
+        private void RepairFromSecondLaunch()
+        {
+            if (_modes == null)
+            {
+                return;
+            }
+            Log("Second launch of Prunel: repairing (gaze reconnected, movement mode)");
+            MouseInjector.ReleaseAll();
+            KeyboardInjector.ReleaseAll();
+            _modes.ReconnectGaze("Prunel launched again");
+            if (!(_modes.CurrentMode is MovementMode))
+            {
+                _modes.ChangeMode(new MovementMode());
+            }
+            _layer.BringToFront();
         }
 
         /// <summary>

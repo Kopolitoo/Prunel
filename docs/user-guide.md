@@ -252,7 +252,11 @@ repeat) or a yes / no switch. Changes apply at once and are saved.
   button.
 - **Tools** tab: **Calibration** (starts the eyetracker calibration) and **Diagnostic** (shows
   the gaze and the cursor live, and how steady the gaze is at the top, middle and bottom of the
-  screen; nothing is saved).
+  screen; nothing is saved). Calibration first asks "Start the eyetracker calibration?" (Yes /
+  No): quitting a calibration before its end can block the gaze until the computer restarts
+  (a limit of the eyetracker, seen on the PCEye 5), so only start it to complete it. When the
+  calibration closes, Prunel reconnects to the eyetracker and goes back to movement mode by
+  itself.
 - **About** tab: the installed version, and two buttons that open the Prunel **website** and
   this **user guide** in the browser (Prunel then goes back to movement mode).
 
@@ -261,7 +265,12 @@ repeat) or a yes / no switch. Changes apply at once and are saved.
 - **Escape** on the physical keyboard brings Prunel back to movement mode from anywhere. Escape
   said to voice recognition software (such as Dragon) does too. When scrolling or when the gaze
   keyboard is open, Prunel keeps Escape for itself: other programs do not receive it.
-- Starting Prunel a second time does nothing: it is already running.
+- If the gaze no longer moves anything (no measure for 8 seconds, for example after a
+  calibration), Prunel reconnects to the eyetracker by itself, then tries again, less and less
+  often, until the gaze comes back.
+- Starting Prunel a second time (shortcut, voice command…) does not open a second Prunel: it
+  repairs the one already running. It reconnects to the eyetracker and goes back to movement
+  mode, like Escape. Handy when the gaze is stuck.
 - "Start with Windows" ("General" tab) starts Prunel automatically.
 
 ## Files on the computer
