@@ -271,7 +271,7 @@ namespace Prunel
         /// (Before entering: the magnifier takes a screenshot as soon as it starts, the
         /// keyboard must not be on it.)
         /// </summary>
-        public void OnModeChange(Mode newVal)
+        public void OnModeChange(Mode oldVal, Mode newVal)
         {
             // A profile name input does not outlive the settings (SettingsMode.Quit already
             // ends it: this is only a safety net).
@@ -293,13 +293,32 @@ namespace Prunel
                 // text around the cursor may have changed, the current word is no longer certain.
                 ForgetPosition();
             }
+            else if (_visible && IsFixedGazeSwitch(oldVal, newVal))
+            {
+                // Movement ↔ fixed gaze: the keys did not move. No key is hovered any more,
+                // but the key under the gaze is NOT blocked (issue #189): the gaze leaves the
+                // fixed gaze circle (on the text) straight onto a key, and this key must
+                // activate after the usual delay, without looking beside it first.
+                _aimer.Reset();
+                RedrawWithoutHover();
+            }
             else if (_visible)
             {
-                // Still shown (movement ↔ fixed gaze, keyboard menu): no key is hovered any
-                // more, and the one under the gaze waits for the gaze to leave it.
+                // Still shown (keyboard menu): no key is hovered any more, and the one under
+                // the gaze waits for the gaze to leave it.
                 _aimer.ResetAndBlock();
                 RedrawWithoutHover();
             }
+        }
+
+        /// <summary>
+        /// True for a switch between movement mode and fixed gaze mode (both ways): the
+        /// keyboard stays at the same place.
+        /// </summary>
+        private static bool IsFixedGazeSwitch(Mode oldVal, Mode newVal)
+        {
+            return (oldVal is MovementMode && newVal is FixedGazeMode) ||
+                   (oldVal is FixedGazeMode && newVal is MovementMode);
         }
 
         /// <summary>

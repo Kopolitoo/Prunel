@@ -366,7 +366,8 @@ DLL a été trouvée. Comment un utilisateur les récupère : voir le
   masqué, la touche regardée s'éclaircit (avec un fin contour bleu clair qui apparaît en fondu ;
   une seule mesure du regard suffit, contre deux pour les autres boutons) puis flashe en vert et agit après `KeyDelay`
   (0,6 s) ; en gardant le regard dessus, elle se retape (`KeyRepeat`). Regard ailleurs :
-  mode mouvement normal ; le clavier est masqué pendant la loupe, le choix d'action, les
+  mode mouvement normal (en revenant du regard fixe directement sur une touche : la touche n'est
+  pas bloquée et agit après `KeyDelay`, issue #189) ; le clavier est masqué pendant la loupe, le choix d'action, les
   paramètres, la pause… et revient ensuite. Texte envoyé en Unicode (les accents marchent quelle
   que soit la disposition de Windows), touches spéciales et raccourcis en vraies touches. Maj
   (une lettre), Caps Lock, Ctrl, Alt, Win (pour la touche suivante) ; majuscule automatique après

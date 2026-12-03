@@ -345,7 +345,8 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
   looked-at key lights up (with a thin light blue outline that fades in; a single gaze sample is
   enough, against two for the other buttons) then flashes green and acts after `KeyDelay`
   (0.6 s); keeping the gaze on it types it again (`KeyRepeat`). Gaze elsewhere: normal movement
-  mode; the keyboard is hidden during the magnifier, the action choice, the settings, the
+  mode (coming back from fixed gaze straight onto a key: the key is not blocked and acts after
+  `KeyDelay`, issue #189); the keyboard is hidden during the magnifier, the action choice, the settings, the
   pause… and comes back afterwards. Text sent as Unicode (accents work whatever the Windows
   keyboard layout), special keys and shortcuts as real keys. Shift (one letter), Caps Lock,
   Ctrl, Alt, Win (for the next key); automatic capital after ".", "?", "!" (`AutoCapitalize`).

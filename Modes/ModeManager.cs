@@ -189,7 +189,7 @@ namespace Prunel
 
             // The gaze keyboard is shown or hidden according to the new mode.
             // BEFORE Enter: the magnifier takes its picture of the screen as soon as it enters, without the keyboard.
-            Keyboard.OnModeChange(newVal);
+            Keyboard.OnModeChange(old, newVal);
 
             App.LogDetail("Mode: " + (old == null ? "(none)" : old.Name) + " → " + newVal.Name);
             // The new mode receives the current gaze position to initialize itself.
