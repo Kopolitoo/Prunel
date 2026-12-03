@@ -108,7 +108,9 @@ movement mode; the pause, the game and the settings stay open).
 
 In Notepad, open the menu, "Keyboard": the keyboard appears at the bottom. Look at
 keys: they light up, flash and the text is written ("é" from the accents page). Look above the
-keyboard: the circle comes back and fixed gaze works. Type for a while on the top
+keyboard: the circle comes back and fixed gaze works. Fix your gaze on the text until fixed gaze
+starts, then look straight at Delete: it lights up and acts after the usual delay, without
+looking beside it first (issue #189). Type for a while on the top
 right keys: the Close button, clearly apart from the keyboard, is never triggered by mistake
 (same below the keyboard when it is at the top). Look below the screen: the keyboard bar
 opens and the keyboard slides up above it; "Up / down" puts it at the top (it reopens there next
