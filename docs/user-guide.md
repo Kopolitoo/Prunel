@@ -144,6 +144,10 @@ Settings, "Actions" category, "Shortcuts" tab.
 - **Questions**: Maison asks before some orders, for example before switching off a plug that
   still uses power, or one that feeds a printer while it prints. The question then fills the
   page, with **Yes** on the left and **No** on the right.
+- **Consumption history** (chart symbol, at the bottom of the page): opens in the browser a
+  page of Maison with the graph of each plug that measures its power, for the period chosen
+  (hour, day, week, month, year, earlier / later, or two dates), and the energy used. Prunel
+  goes back to movement mode to use it.
 - **Grayed**: a device that does not answer, and the plug that must never be switched off (the
   computer's): they never react.
 - The answers of Maison ("Lampe allumée.") are written under the title, in French.

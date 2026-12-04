@@ -669,6 +669,15 @@ the test.
 9. Same in French and English (« Maison », « Oui » / « Non », colors…). The log has the orders
    ("Home: <device> basculer"), never a gaze position.
 
+## 47. Consumption history from the Home page (step home-history)
+
+1. Home page: a "Consumption history" button (chart symbol) at the bottom, between the page
+   arrows; it takes the usual delay, not the doubled one.
+2. Look at it: the default browser opens Maison's history page; Prunel goes back to movement
+   mode (the circle follows the gaze in the browser). Log: "Home: consumption history opened".
+3. Maison stopped: the browser shows its error page; Prunel is not blocked.
+4. Same in French and English (« Historique de consommation »).
+
 ## Full installation (Setup.exe, UI access)
 
 Use the `Prunel-setup-…` zip of the automatic build (Actions page of the pull request,

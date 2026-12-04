@@ -224,7 +224,9 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
   after a rebuild also prevents switching a plug twice). Grayed (`GazeButton.Unavailable`): a
   device that does not answer, and protection `interdit` (the computer's plug, refused by Maison
   anyway). Buttons acting on the house need `ActivationDelay` × 2 (`SlowFactor`); Back and the
-  page arrows (`_fastButtons`) the usual delay. Escape = Back (`App.OnEscape`). Maison's sentences are shown as they are (French).
+  page arrows (`_fastButtons`) the usual delay. "Consumption history" (bottom of the devices page, usual delay) opens
+  `http://127.0.0.1:8765/historique` in the default browser (`Process.Start`, shell execute),
+  then movement mode. Escape = Back (`App.OnEscape`). Maison's sentences are shown as they are (French).
 - `Modes/SettingsMode` and `SettingsWindow` (step 7): "Settings" button of the menu. A
   full-screen window, black background, with four collapsible categories on the left: Gaze
   (Gaze, Fixation, Delays), Actions (Magnifier, drag, Scroll, Action choice, Shortcuts, Bell, Alexa), Display (Display,

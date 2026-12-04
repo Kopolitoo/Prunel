@@ -733,6 +733,16 @@ avant après l'essai.
 9. Pareil en français et en anglais (« Home », "Yes" / "No", couleurs…). Le journal a les ordres
    (« Home: <appareil> basculer »), jamais une position du regard.
 
+## 47. Historique de consommation depuis la page Maison (étape home-history)
+
+1. Page Maison : un bouton « Historique de consommation » (symbole de graphique) en bas, entre
+   les flèches de page ; il demande le délai habituel, pas le délai doublé.
+2. Le regarder : le navigateur par défaut ouvre la page d'historique de Maison ; Prunel repasse
+   en mode mouvement (le cercle suit le regard dans le navigateur). Journal : « Home:
+   consumption history opened ».
+3. Maison arrêté : le navigateur montre sa page d'erreur ; Prunel n'est pas bloqué.
+4. Pareil en français et en anglais ("Consumption history").
+
 ## Installation complète (Setup.exe, accès à l'interface)
 
 Prendre le zip `Prunel-setup-…` de la compilation automatique (page Actions de la pull request,

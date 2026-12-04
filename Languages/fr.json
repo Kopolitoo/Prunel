@@ -344,6 +344,8 @@
   "home.switchOn": "Allumer {0}",
   "home.switchOff": "Éteindre {0}",
   "home.printerStatus": "État de {0}",
+  "home.history": "Historique de consommation",
+  "home.historyFailed": "Impossible d'ouvrir le navigateur.",
   "home.yes": "Oui",
   "home.no": "Non",
   "home.bulb.help": "Une luminosité ou une couleur allume aussi l'ampoule.",
