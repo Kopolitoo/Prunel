@@ -299,6 +299,13 @@ namespace Prunel
                 list.Back();
                 return;
             }
+            // Home page: Escape acts like "Back" (bulb → devices, question → "No").
+            HomeMode home = _modes.CurrentMode as HomeMode;
+            if (home != null)
+            {
+                home.Back();
+                return;
+            }
             App.LogDetail("Escape key" + (fromOtherSoftware ? " (simulated by other software)" : "") + ": back to movement mode");
             MouseInjector.ReleaseAll();
             KeyboardInjector.ReleaseAll();

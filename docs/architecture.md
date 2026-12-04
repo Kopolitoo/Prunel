@@ -201,11 +201,30 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
   movement mode), Game (or Quit game), Call, Mouse tracking (switch, green border when on).
   The column has four places (`Shortcut1` … `Shortcut4`, `settings.json` version 32, "Shortcuts"
   tab of the "Actions" category, issue #147), each holding a name of `Actions/MenuShortcuts`
-  ("applications", "game", "bell", "mouseTracking", "quit", or "none": skipped), built by
-  `MenuMode.AddShortcut`; Quit asks "Yes" / "No" first.
+  ("applications", "game", "bell", "mouseTracking", "quit", "home", or "none": skipped), built by
+  `MenuMode.AddShortcut`; Quit asks "Yes" / "No" first; Home opens `HomeMode`.
   Unfolding is animated (`GazeButton.SlideFrom`, 300 ms, EaseOut): the buttons come out from
   under the Shortcuts button. The button and the column count as "in the bar". Looking
   outside the bar for `MenuCloseDelay` (1 s) closes it and goes back to the previous mode. A small circle shows where the gaze is.
+- `Modes/HomeMode` and `Home/HomeClient` (step home-control): "Home" button of the shortcuts
+  column. The plugs, bulbs and 3D printers, through **Maison**, a separate local service (Python)
+  on `http://127.0.0.1:8765` (fixed address, this computer only, no proxy). `HomeClient`: one
+  `HttpClient` (8 s timeout); `GET /etat` (state), `POST /appareils/{slug}/{order}` (order
+  `basculer`, `luminosite`, `couleur`, body `{"valeur": …, "confirme": true}`),
+  `POST /imprimantes/{slug}/etat`; every POST carries `X-Maison: 1` (Maison refuses a POST
+  without it, so a web page cannot send orders). JSON read with `DataContractJsonSerializer`
+  (`HomeState`, `HomeDevice`, `HomePrinter`, `HomeReply`; the member names are Maison's, in
+  French). Maison absent or too slow: `null`, never an exception. `HomeMode` has the layout of
+  `KeyboardListMode` and three pages: devices (4 × 3 grid, paged; plug = switch, bulb → bulb
+  page, printer → its status), bulb (On / Off, 5 brightnesses, 12 colors sent by their Maison
+  name; swatch = `GazeButton.SetSymbolBrush`), question (Maison's `confirmation`: "Yes" left,
+  "No" right, the order is sent again with `confirme`). The state is read every 3 s; the screen
+  is rebuilt only when the `Signature` (page, online, on/off) changes, the watts are updated in
+  place, so that a refresh does not reset the gaze on a button (`ButtonAimer.ResetAndBlock`
+  after a rebuild also prevents switching a plug twice). Grayed (`GazeButton.Unavailable`): a
+  device that does not answer, and protection `interdit` (the computer's plug, refused by Maison
+  anyway). Buttons acting on the house need `ActivationDelay` × 2 (`SlowFactor`); Back and the
+  page arrows (`_fastButtons`) the usual delay. Escape = Back (`App.OnEscape`). Maison's sentences are shown as they are (French).
 - `Modes/SettingsMode` and `SettingsWindow` (step 7): "Settings" button of the menu. A
   full-screen window, black background, with four collapsible categories on the left: Gaze
   (Gaze, Fixation, Delays), Actions (Magnifier, drag, Scroll, Action choice, Shortcuts, Bell, Alexa), Display (Display,

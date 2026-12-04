@@ -44,7 +44,9 @@ namespace Prunel
     ///                  open, with "Call sent" (or the problem) above the bar;
     ///   Mouse tracking switch: green border when the option is on. The menu stays open; the
     ///                  gaze must leave the button before it can be used again;
-    ///   Quit           asks for confirmation ("Yes, quit" / "No"), then closes Prunel.
+    ///   Quit           asks for confirmation ("Yes, quit" / "No"), then closes Prunel;
+    ///   Home           opens the page of the plugs, bulbs and 3D printers (HomeMode, through
+    ///                  the local Maison service). Not placed by default.
     /// Game, Call and Mouse tracking were in the bar before: they are only in the column now
     /// (user's choice, 2026-11-26). "Quit Prunel" left the bar too: it is in the General tab of
     /// the settings, and can be placed in the column.
@@ -114,7 +116,8 @@ namespace Prunel
             MouseTracking,
             Quit,
             ConfirmQuit,
-            CancelQuit
+            CancelQuit,
+            Home
         }
 
         /// <summary>
@@ -433,6 +436,10 @@ namespace Prunel
 
                 case MenuAction.Pause:
                     Manager.ChangeMode(new PauseMode());
+                    break;
+
+                case MenuAction.Home:
+                    Manager.ChangeMode(new HomeMode());
                     break;
 
                 case MenuAction.Bell:
@@ -832,6 +839,10 @@ namespace Prunel
                 case MenuShortcuts.Quit:
                     // E7E8 = power button. Asks "Yes" / "No" first (see MenuAction.Quit).
                     Add(buttons, actions, new GazeButton("\uE7E8", null, Texts.Get("menu.quit")), MenuAction.Quit);
+                    break;
+                case MenuShortcuts.Home:
+                    // E80F = house: the page of the plugs, bulbs and printers (HomeMode).
+                    Add(buttons, actions, new GazeButton("\uE80F", null, Texts.Get("menu.home")), MenuAction.Home);
                     break;
             }
         }
