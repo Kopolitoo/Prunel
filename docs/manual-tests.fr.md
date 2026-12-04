@@ -704,6 +704,35 @@ jeton).
    mouvement et le journal note « Second launch of Prunel: repairing (gaze reconnected,
    movement mode) ».
 
+## 46. Page Maison : prises, ampoules, imprimantes 3D (étape home-control)
+
+Il faut Maison démarré (`lancer.bat` dans le dossier MAISON). Chaque ampoule est remise comme
+avant après l'essai.
+
+1. Paramètres, onglet « Raccourcis », « + » sur une place : « Maison » vient après « Quitter
+   Prunel ». Place 4 = Maison. Ouvrir le menu, « Raccourcis » : un bouton maison en haut de la
+   colonne.
+2. Maison : la page « Maison », un bouton par appareil ; les prises allumées et les ampoules
+   allumées ont un bord vert ; les watts sous les prises qui les mesurent (mis à jour toutes les
+   3 s sans que la page clignote) ; un appareil débranché et la prise de protection `interdit`
+   sont en gris.
+3. Une prise : il faut la regarder deux fois plus longtemps que « Retour » (l'anneau
+   se remplit deux fois moins vite), puis elle bascule ; la réponse de Maison s'écrit en vert sous le titre ; le
+   bord suit. Garder le regard dessus ne fait rien de plus (le regard doit d'abord la quitter).
+4. La prise de protection `interdit` : il ne se passe jamais rien (gris, « Jamais éteinte »).
+5. Une prise de protection `si_consomme`, allumée, qui consomme plus que son seuil : l'éteindre pose la question de Maison,
+   « Oui » à gauche, « Non » à droite, aucun bouton à la place de la prise. « Non » → « Annulé »,
+   la prise reste allumée. « Oui » → éteinte. Échap sur la question = « Non ».
+6. Une ampoule : sa page. 50 % : allumée à 50 % (bord vert sur « 50 % »). Jaune :
+   jaune, même luminosité. Blanc chaud : blanc. Éteindre : éteinte. Retour → les appareils.
+   Échap → les appareils, Échap encore → mode mouvement.
+7. Une imprimante : son état s'écrit sous le titre (Maison dit quand sa prise est éteinte). Pendant une impression : bord vert, « Impression : 42 % » sous son nom.
+8. Arrêter Maison : l'ordre suivant dit « Maison ne répond pas » ; rouvrir la page : « Maison ne
+   répond pas à l'adresse http://127.0.0.1:8765… ». Démarrer Maison : en 3 s les appareils
+   apparaissent.
+9. Pareil en français et en anglais (« Home », "Yes" / "No", couleurs…). Le journal a les ordres
+   (« Home: <appareil> basculer »), jamais une position du regard.
+
 ## Installation complète (Setup.exe, accès à l'interface)
 
 Prendre le zip `Prunel-setup-…` de la compilation automatique (page Actions de la pull request,

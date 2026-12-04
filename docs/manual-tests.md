@@ -643,6 +643,32 @@ Needs the Voice Monkey setup of the user guide (skill, routine trigger, Alexa ro
    command). No second Prunel; the running one goes back to movement mode and the log notes
    "Second launch of Prunel: repairing (gaze reconnected, movement mode)".
 
+## 46. Home page: plugs, bulbs, 3D printers (step home-control)
+
+Needs Maison started (`lancer.bat` in the MAISON folder). Put each bulb back as it was after
+the test.
+
+1. Settings, "Shortcuts" tab, "+" on a place: "Home" comes after "Quit Prunel". Place 4 = Home.
+   Open the menu, "Shortcuts": a house button at the top of the column.
+2. Home: the page "Home", one button per device; plugs that are on and the bulbs that are on
+   have a green border; watts under the plugs that measure them (updated every 3 s without the
+   page blinking); an unplugged device and the plug with protection `interdit` are grayed.
+3. A plug: it needs the gaze twice as long as "Back" (the ring fills twice as
+   slowly), then it switches; the answer of Maison is written in green under the title; the
+   border follows. Keeping the gaze on it does nothing more (the gaze must leave it first).
+4. The plug with protection `interdit`: nothing happens, ever (grayed, "Never switched off").
+5. A plug with protection `si_consomme`, on, using more than its threshold: switching it off asks the question of Maison, "Yes"
+   left, "No" right, no button where the plug was. "No" → "Cancelled", the plug stays on.
+   "Yes" → switched off. Escape on the question = "No".
+6. A bulb: its page. 50 %: on at 50 % (border on "50 %"). Yellow: yellow, same
+   brightness. Warm white: white. Switch off: off. Back → the devices. Escape → the devices,
+   Escape again → movement mode.
+7. A printer: its status is written under the title (Maison says when its plug is off). While printing: green border, "Printing: 42 %" under its name.
+8. Stop Maison: the next order says "Maison does not answer"; reopen the page: "Maison does not
+   answer at http://127.0.0.1:8765…". Start Maison: within 3 s the devices appear.
+9. Same in French and English (« Maison », « Oui » / « Non », colors…). The log has the orders
+   ("Home: <device> basculer"), never a gaze position.
+
 ## Full installation (Setup.exe, UI access)
 
 Use the `Prunel-setup-…` zip of the automatic build (Actions page of the pull request,

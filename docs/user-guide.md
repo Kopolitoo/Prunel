@@ -122,7 +122,37 @@ game mode. Buttons:
     tab.
   - **Mouse tracking**: on / off (green border when on).
 
+  Other buttons can take a place: **Quit Prunel**, and **Home** (see below).
+
 Look away from the bar and the column for one second to close the menu.
+
+### Home (plugs, bulbs, 3D printers)
+
+The **Home** button (house symbol) of the shortcuts column opens a page of big buttons for the
+devices of the house. It needs **Maison**, a small separate program that runs on this computer
+and talks to the devices (Tuya smart plugs and bulbs, Creality printers). Prunel only asks it,
+at `http://127.0.0.1:8765`: nothing goes on the internet. Put Home in a place of the column:
+Settings, "Actions" category, "Shortcuts" tab.
+
+- **A plug**: power symbol, green border when it is on. Look at it to switch it on or off. Its
+  power (watts) is written under its name when the plug measures it.
+- **A bulb**: bulb symbol, green border when it is on. Look at it to open its page: On / Off,
+  the brightness (10, 25, 50, 75, 100 %) and twelve colors (three whites). A brightness or a
+  color also switches the bulb on; a color keeps the last brightness.
+- **A 3D printer**: printer symbol, green border while it prints. Look at it: its status is
+  written under the title (progress, time left, or "switched off").
+- **Questions**: Maison asks before some orders, for example before switching off a plug that
+  still uses power, or one that feeds a printer while it prints. The question then fills the
+  page, with **Yes** on the left and **No** on the right.
+- **Grayed**: a device that does not answer, and the plug that must never be switched off (the
+  computer's): they never react.
+- The answers of Maison ("Lampe allumée.") are written under the title, in French.
+- The buttons that act on the house (devices, bulb settings, Yes / No) need the gaze **twice
+  as long** as the other buttons, so that a glance never switches a plug. "Back" and the page
+  arrows keep the usual delay.
+- "Back" (right of the screen), or the Escape key, returns to the devices, then to Prunel.
+
+If Maison is not started, the page says so and keeps trying by itself.
 
 **Pause** / **Resume**: nothing follows your gaze any more, until you open the menu again
 and choose "Resume".

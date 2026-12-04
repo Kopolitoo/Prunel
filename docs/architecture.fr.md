@@ -211,12 +211,35 @@ DLL a été trouvée. Comment un utilisateur les récupère : voir le
   Suivi souris (interrupteur, bord vert quand il est activé). La colonne a quatre places
   (`Shortcut1` … `Shortcut4`, `settings.json` version 32, onglet « Raccourcis » de la catégorie
   « Actions », issue #147), chacune avec un nom de `Actions/MenuShortcuts` (« applications »,
-  « game », « bell », « mouseTracking », « quit », ou « none » : sautée), construites par
-  `MenuMode.AddShortcut` ; Quitter demande d'abord « Oui » / « Non ». Le dépliage est animé
+  « game », « bell », « mouseTracking », « quit », « home », ou « none » : sautée), construites par
+  `MenuMode.AddShortcut` ; Quitter demande d'abord « Oui » / « Non » ; Maison ouvre `HomeMode`. Le dépliage est animé
   (`GazeButton.SlideFrom`, 300 ms, EaseOut) : les boutons sortent de sous le bouton Raccourcis.
   Le bouton et la colonne comptent comme « dans la barre ».
   Regarder hors de la barre pendant `MenuCloseDelay` (1 s) la ferme et ramène au mode
   d'avant. Un petit cercle montre où est le regard.
+- `Modes/HomeMode` et `Home/HomeClient` (étape home-control) : bouton « Maison » de la colonne
+  de raccourcis. Les prises, ampoules et imprimantes 3D, par **Maison**, un service local à
+  part (Python) sur `http://127.0.0.1:8765` (adresse fixe, cet ordinateur seulement, sans
+  proxy). `HomeClient` : un seul `HttpClient` (8 s au plus) ; `GET /etat` (état),
+  `POST /appareils/{slug}/{ordre}` (ordre `basculer`, `luminosite`, `couleur`, corps
+  `{"valeur": …, "confirme": true}`), `POST /imprimantes/{slug}/etat` ; chaque POST porte
+  `X-Maison: 1` (Maison refuse un POST sans lui : une page web ne peut pas envoyer d'ordre).
+  JSON lu par `DataContractJsonSerializer` (`HomeState`, `HomeDevice`, `HomePrinter`,
+  `HomeReply` ; les noms des membres sont ceux de Maison, en français). Maison absent ou trop
+  lent : `null`, jamais d'exception. `HomeMode` reprend la mise en page de `KeyboardListMode`,
+  avec trois pages : appareils (grille 4 × 3, par pages ; prise = interrupteur, ampoule → page
+  de l'ampoule, imprimante → son état), ampoule (Allumer / Éteindre, 5 luminosités, 12 couleurs
+  envoyées par leur nom Maison ; pastille = `GazeButton.SetSymbolBrush`), question (la
+  `confirmation` de Maison : « Oui » à gauche, « Non » à droite, l'ordre est renvoyé avec
+  `confirme`). L'état est relu toutes les 3 s ; l'écran n'est reconstruit que si la
+  `Signature` (page, en ligne, allumé) change, les watts sont mis à jour sur place, pour qu'une
+  relecture ne remette pas à zéro le regard sur un bouton (`ButtonAimer.ResetAndBlock` après
+  une reconstruction empêche aussi de basculer une prise deux fois). En gris
+  (`GazeButton.Unavailable`) : un appareil qui ne répond pas, et la protection `interdit` (la
+  prise de l'ordinateur, refusée par Maison de toute façon). Les boutons qui agissent sur la
+  maison demandent `ActivationDelay` × 2 (`SlowFactor`) ; Retour et les flèches de page
+  (`_fastButtons`) le délai habituel. Échap = Retour (`App.OnEscape`).
+  Les phrases de Maison sont montrées telles quelles (en français).
 - `Modes/SettingsMode` et `SettingsWindow` (étape 7) : bouton « Paramètres » du menu. Une
   fenêtre plein écran, fond noir, avec à gauche quatre catégories dépliantes (02/11/2026) : Regard (Regard,
   Fixation, Délais), Actions (Loupe et glisser, Défilement, Choix d'action, Raccourcis, Sonnette, Alexa), Affichage (Affichage, Clavier,

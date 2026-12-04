@@ -225,6 +225,15 @@ namespace Prunel
         }
 
         /// <summary>
+        /// Paints the symbol in another color than white: for example the color swatches of the
+        /// bulb page of HomeMode (a full circle in the color itself).
+        /// </summary>
+        public void SetSymbolBrush(Brush brush)
+        {
+            _symbol.Foreground = brush;
+        }
+
+        /// <summary>
         /// Gives the button the light violet background of game actions (Palette.GameBackground),
         /// so "Hold left / right" are not mistaken for ordinary clicks.
         /// </summary>

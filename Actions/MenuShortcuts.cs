@@ -27,17 +27,20 @@ namespace Prunel
         public const string MouseTracking = "mouseTracking";
         public const string Quit = "quit";
 
+        /// <summary>The house: plugs, bulbs, 3D printers, through the Maison service (see HomeMode).</summary>
+        public const string Home = "home";
+
         /// <summary>The names, in the order of the settings choice.</summary>
         private static readonly string[] Names =
         {
-            None, Applications, Game, Bell, MouseTracking, Quit
+            None, Applications, Game, Bell, MouseTracking, Quit, Home
         };
 
         /// <summary>The text keys, same order as Names (for Setting.Choice).</summary>
         public static readonly string[] TextKeys =
         {
             "shortcut.none", "shortcut.applications", "shortcut.game", "shortcut.bell",
-            "shortcut.mouseTracking", "shortcut.quit"
+            "shortcut.mouseTracking", "shortcut.quit", "shortcut.home"
         };
 
         /// <summary>The place of a name in the list; 0 (no button) if the name is unknown.</summary>
