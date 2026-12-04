@@ -154,6 +154,10 @@ rien ne part sur internet. Mettre Maison à une place de la colonne : Paramètre
 - **Questions** : Maison demande avant certains ordres, par exemple avant d'éteindre une prise
   qui consomme encore, ou qui alimente une imprimante en train d'imprimer. La question occupe
   alors la page, avec **Oui** à gauche et **Non** à droite.
+- **Historique de consommation** (symbole de graphique, en bas de la page) : ouvre dans le
+  navigateur une page de Maison avec le graphique de chaque prise qui mesure sa puissance, sur
+  la période choisie (heure, jour, semaine, mois, année, avant / après, ou deux dates), et
+  l'énergie consommée. Prunel repasse en mode mouvement pour s'en servir.
 - **En gris** : un appareil qui ne répond pas, et la prise qu'on ne doit jamais éteindre (celle
   de l'ordinateur) : ils ne réagissent jamais.
 - Les réponses de Maison (« Lampe allumée. ») s'écrivent sous le titre.

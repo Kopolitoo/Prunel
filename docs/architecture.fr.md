@@ -238,7 +238,9 @@ DLL a été trouvée. Comment un utilisateur les récupère : voir le
   (`GazeButton.Unavailable`) : un appareil qui ne répond pas, et la protection `interdit` (la
   prise de l'ordinateur, refusée par Maison de toute façon). Les boutons qui agissent sur la
   maison demandent `ActivationDelay` × 2 (`SlowFactor`) ; Retour et les flèches de page
-  (`_fastButtons`) le délai habituel. Échap = Retour (`App.OnEscape`).
+  (`_fastButtons`) le délai habituel. « Historique de consommation » (bas de la page des appareils, délai habituel) ouvre
+  `http://127.0.0.1:8765/historique` dans le navigateur par défaut (`Process.Start`), puis le
+  mode mouvement. Échap = Retour (`App.OnEscape`).
   Les phrases de Maison sont montrées telles quelles (en français).
 - `Modes/SettingsMode` et `SettingsWindow` (étape 7) : bouton « Paramètres » du menu. Une
   fenêtre plein écran, fond noir, avec à gauche quatre catégories dépliantes (02/11/2026) : Regard (Regard,

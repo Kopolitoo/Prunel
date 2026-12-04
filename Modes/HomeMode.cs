@@ -18,7 +18,8 @@ namespace Prunel
     /// Three pages, with the layout of the keyboard lists (KeyboardListMode): black screen,
     /// rounded rectangle over three quarters of the screen, title, a line of explanation (or the
     /// last answer of Maison), a grid of big buttons, "Back" on the right of the screen.
-    ///   - DEVICES: one button per device. Plug: a switch (green border = on); looking at it
+    ///   - DEVICES: one button per device. At the bottom, "Consumption history" opens the history
+    ///     page of Maison (graphs of the plugs that measure their power) in the browser. Plug: a switch (green border = on); looking at it
     ///     switches it. Its power is written under its name, when the plug measures it. Bulb:
     ///     opens its page. Printer: green border while printing; looking at it shows its status.
     ///     The plug that must never be switched off (protection "interdit") and a device that
@@ -322,6 +323,29 @@ namespace Prunel
             }
         }
 
+        /// <summary>
+        /// Opens the consumption history of the plugs (a page of Maison) in the default browser,
+        /// then goes back to movement mode to use it with the gaze.
+        /// </summary>
+        private void OpenHistory()
+        {
+            App.Log("Home: consumption history opened");
+            try
+            {
+                System.Diagnostics.ProcessStartInfo start =
+                    new System.Diagnostics.ProcessStartInfo(HomeClient.BaseUrl + "/historique");
+                start.UseShellExecute = true;
+                System.Diagnostics.Process.Start(start);
+            }
+            catch (Exception e)
+            {
+                App.Log("Home: the browser could not be opened (" + e.GetType().Name + ")");
+                ShowMessage(Texts.Get("home.historyFailed"), false);
+                return;
+            }
+            Manager.ChangeMode(new MovementMode());
+        }
+
         private void OpenBulb(string slug)
         {
             _bulbSlug = slug;
@@ -573,6 +597,14 @@ namespace Prunel
                 AddCenteredText(layer, screen, Texts.Get("list.nextPage"), centerX + bottomStep * 1.5,
                                 yBottom + size / 2 + nameFont * 0.4, bottomStep, nameFont, Soft, false);
             }
+
+            // ── Consumption history (E9D2 = area chart), between the page arrows: a web page of
+            //    Maison, opened in the browser. It acts on nothing: usual delay.
+            string historyName = Texts.Get("home.history");
+            AddButton(layer, screen, new GazeButton("", null, historyName), OpenHistory,
+                      centerX, yBottom, size, true);
+            AddCenteredText(layer, screen, historyName, centerX, yBottom + size / 2 + nameFont * 0.4,
+                            bottomStep * 1.6, nameFont, Soft, false);
 
             double gridBottom = yBottom - size / 2 - space / 2;
             int first = _pageNumber * PerPage;

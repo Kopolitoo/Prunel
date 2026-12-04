@@ -344,6 +344,8 @@
   "home.switchOn": "Switch on {0}",
   "home.switchOff": "Switch off {0}",
   "home.printerStatus": "Status of {0}",
+  "home.history": "Consumption history",
+  "home.historyFailed": "The browser could not be opened.",
   "home.yes": "Yes",
   "home.no": "No",
   "home.bulb.help": "A brightness or a color also switches the bulb on.",
