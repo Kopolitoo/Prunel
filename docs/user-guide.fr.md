@@ -129,45 +129,22 @@ le mode jeu. Boutons :
     « Actions », onglet « Sonnette ».
   - **Suivi souris** : activé / désactivé (bord vert quand il est activé).
 
-  D'autres boutons peuvent prendre une place : **Quitter Prunel**, et **Maison** (voir plus bas).
+  D'autres boutons peuvent prendre une place : **Quitter Prunel**, et **Nestor** (voir plus bas).
 
 Regarder hors de la barre et de la colonne pendant une seconde ferme le menu.
 
-### Maison (prises, ampoules, imprimantes 3D)
+### Nestor (prises, ampoules, imprimantes 3D, et bientôt notes et agenda)
 
-Le bouton **Maison** (symbole de maison) de la colonne de raccourcis ouvre une page de grands
-boutons pour les appareils de la maison. Il faut **Maison**, un petit programme à part qui
-tourne sur cet ordinateur et parle aux appareils (prises et ampoules connectées Tuya,
-imprimantes Creality). Prunel ne fait que lui demander, à l'adresse `http://127.0.0.1:8765` :
-rien ne part sur internet. Mettre Maison à une place de la colonne : Paramètres, catégorie
-« Actions », onglet « Raccourcis ».
+Le bouton **Nestor** (symbole de maison) de la colonne de raccourcis ouvre la page de
+**Nestor** dans le navigateur, puis Prunel repasse en mode mouvement pour s'en servir au
+regard. Nestor (anciennement « Maison ») est un petit programme à part qui tourne sur cet
+ordinateur : il pilote les appareils de la maison (prises et ampoules connectées Tuya,
+imprimantes Creality) et fera aussi les notes, les tâches et l'agenda. Sa page est à l'adresse
+`http://127.0.0.1:8765` : rien ne part sur internet. Mettre Nestor à une place de la colonne :
+Paramètres, catégorie « Actions », onglet « Raccourcis ».
 
-- **Une prise** : symbole marche/arrêt, bord vert quand elle est allumée. On la regarde pour
-  l'allumer ou l'éteindre. Sa puissance (watts) est écrite sous son nom quand la prise la
-  mesure.
-- **Une ampoule** : symbole d'ampoule, bord vert quand elle est allumée. On la regarde pour
-  ouvrir sa page : Allumer / Éteindre, la luminosité (10, 25, 50, 75, 100 %) et douze couleurs
-  (dont trois blancs). Une luminosité ou une couleur allume aussi l'ampoule ; une couleur garde
-  la dernière luminosité.
-- **Une imprimante 3D** : symbole d'imprimante, bord vert pendant une impression. On la
-  regarde : son état s'écrit sous le titre (avancement, temps restant, ou « éteinte »).
-- **Questions** : Maison demande avant certains ordres, par exemple avant d'éteindre une prise
-  qui consomme encore, ou qui alimente une imprimante en train d'imprimer. La question occupe
-  alors la page, avec **Oui** à gauche et **Non** à droite.
-- **Historique de consommation** (symbole de graphique, en bas de la page) : ouvre dans le
-  navigateur une page de Maison avec le graphique de chaque prise qui mesure sa puissance, sur
-  la période choisie (heure, jour, semaine, mois, année, avant / après, ou deux dates), et
-  l'énergie consommée. Prunel repasse en mode mouvement pour s'en servir.
-- **En gris** : un appareil qui ne répond pas, et la prise qu'on ne doit jamais éteindre (celle
-  de l'ordinateur) : ils ne réagissent jamais.
-- Les réponses de Maison (« Lampe allumée. ») s'écrivent sous le titre.
-- Les boutons qui agissent sur la maison (appareils, réglages de l'ampoule, Oui / Non)
-  demandent un regard **deux fois plus long** que les autres boutons, pour qu'un coup d'œil
-  n'allume ou n'éteigne jamais une prise. « Retour » et les flèches de page gardent le délai
-  habituel.
-- « Retour » (à droite de l'écran), ou la touche Échap, ramène aux appareils, puis à Prunel.
-
-Si Maison n'est pas démarré, la page le dit et réessaie toute seule.
+Si Nestor n'est pas démarré, le navigateur affiche sa page d'erreur. Si le navigateur ne peut
+pas s'ouvrir, le menu reste ouvert et le dit.
 
 **Pause** / **Reprendre** : plus rien ne suit le regard, jusqu'à ce qu'on rouvre le menu et
 qu'on choisisse « Reprendre ».
