@@ -45,8 +45,9 @@ namespace Prunel
     ///   Mouse tracking switch: green border when the option is on. The menu stays open; the
     ///                  gaze must leave the button before it can be used again;
     ///   Quit           asks for confirmation ("Yes, quit" / "No"), then closes Prunel;
-    ///   Home           opens the page of the plugs, bulbs and 3D printers (HomeMode, through
-    ///                  the local Maison service). Not placed by default.
+    ///   Home           "Nestor": opens the page of Nestor, the local assistant (plugs, bulbs,
+    ///                  3D printers, later notes and diary), in the default browser, then
+    ///                  returns to movement mode. Not placed by default.
     /// Game, Call and Mouse tracking were in the bar before: they are only in the column now
     /// (user's choice, 2026-11-26). "Quit Prunel" left the bar too: it is in the General tab of
     /// the settings, and can be placed in the column.
@@ -439,7 +440,7 @@ namespace Prunel
                     break;
 
                 case MenuAction.Home:
-                    Manager.ChangeMode(new HomeMode());
+                    OpenNestor();
                     break;
 
                 case MenuAction.Bell:
@@ -497,6 +498,34 @@ namespace Prunel
                     Build();
                     break;
             }
+        }
+
+        /// <summary>The page of Nestor, the local assistant: this computer only.</summary>
+        private const string NestorUrl = "http://127.0.0.1:8765/";
+
+        /// <summary>
+        /// Opens the page of Nestor (the local assistant, a separate program) in the default
+        /// browser, then goes back to movement mode to use it with the gaze. One interface only:
+        /// the web page of Nestor (it replaced the Home page of Prunel, 2026-12-06). If Nestor is
+        /// not started, the browser shows its error page. If the browser cannot be opened, the
+        /// menu stays open and says so.
+        /// </summary>
+        private void OpenNestor()
+        {
+            App.Log("Menu: Nestor page opened in the browser");
+            try
+            {
+                System.Diagnostics.ProcessStartInfo start = new System.Diagnostics.ProcessStartInfo(NestorUrl);
+                start.UseShellExecute = true;
+                System.Diagnostics.Process.Start(start);
+            }
+            catch (Exception e)
+            {
+                App.Log("Menu: the browser could not be opened (" + e.GetType().Name + ")");
+                ShowMessage(Texts.Get("nestor.browserFailed"));
+                return;
+            }
+            Manager.ChangeMode(new MovementMode());
         }
 
         /// <summary>
@@ -841,7 +870,7 @@ namespace Prunel
                     Add(buttons, actions, new GazeButton("\uE7E8", null, Texts.Get("menu.quit")), MenuAction.Quit);
                     break;
                 case MenuShortcuts.Home:
-                    // E80F = house: the page of the plugs, bulbs and printers (HomeMode).
+                    // E80F = house: the page of Nestor, the local assistant, in the browser.
                     Add(buttons, actions, new GazeButton("\uE80F", null, Texts.Get("menu.home")), MenuAction.Home);
                     break;
             }

@@ -643,40 +643,18 @@ Needs the Voice Monkey setup of the user guide (skill, routine trigger, Alexa ro
    command). No second Prunel; the running one goes back to movement mode and the log notes
    "Second launch of Prunel: repairing (gaze reconnected, movement mode)".
 
-## 46. Home page: plugs, bulbs, 3D printers (step home-control)
+## 46. Nestor button: the page of Nestor in the browser (step nestor-browser)
 
-Needs Maison started (`lancer.bat` in the MAISON folder). Put each bulb back as it was after
-the test.
+Needs Nestor started (the "Nestor" shortcut of the Startup folder, or `lancer.bat` in the
+NESTOR folder).
 
-1. Settings, "Shortcuts" tab, "+" on a place: "Home" comes after "Quit Prunel". Place 4 = Home.
-   Open the menu, "Shortcuts": a house button at the top of the column.
-2. Home: the page "Home", one button per device; plugs that are on and the bulbs that are on
-   have a green border; watts under the plugs that measure them (updated every 3 s without the
-   page blinking); an unplugged device and the plug with protection `interdit` are grayed.
-3. A plug: it needs the gaze twice as long as "Back" (the ring fills twice as
-   slowly), then it switches; the answer of Maison is written in green under the title; the
-   border follows. Keeping the gaze on it does nothing more (the gaze must leave it first).
-4. The plug with protection `interdit`: nothing happens, ever (grayed, "Never switched off").
-5. A plug with protection `si_consomme`, on, using more than its threshold: switching it off asks the question of Maison, "Yes"
-   left, "No" right, no button where the plug was. "No" → "Cancelled", the plug stays on.
-   "Yes" → switched off. Escape on the question = "No".
-6. A bulb: its page. 50 %: on at 50 % (border on "50 %"). Yellow: yellow, same
-   brightness. Warm white: white. Switch off: off. Back → the devices. Escape → the devices,
-   Escape again → movement mode.
-7. A printer: its status is written under the title (Maison says when its plug is off). While printing: green border, "Printing: 42 %" under its name.
-8. Stop Maison: the next order says "Maison does not answer"; reopen the page: "Maison does not
-   answer at http://127.0.0.1:8765…". Start Maison: within 3 s the devices appear.
-9. Same in French and English (« Maison », « Oui » / « Non », colors…). The log has the orders
-   ("Home: <device> basculer"), never a gaze position.
-
-## 47. Consumption history from the Home page (step home-history)
-
-1. Home page: a "Consumption history" button (chart symbol) at the bottom, between the page
-   arrows; it takes the usual delay, not the doubled one.
-2. Look at it: the default browser opens Maison's history page; Prunel goes back to movement
-   mode (the circle follows the gaze in the browser). Log: "Home: consumption history opened".
-3. Maison stopped: the browser shows its error page; Prunel is not blocked.
-4. Same in French and English (« Historique de consommation »).
+1. Settings, "Shortcuts" tab, "+" on a place: "Nestor" comes after "Quit Prunel". A place
+   already set to the former "Home" is now called "Nestor".
+2. Open the menu, "Shortcuts", look at "Nestor": the default browser opens
+   http://127.0.0.1:8765/ (the Maison page of Nestor); Prunel goes back to movement mode (the
+   circle follows the gaze in the browser). Log: "Menu: Nestor page opened in the browser".
+3. Nestor stopped: the browser shows its error page; Prunel is not blocked.
+4. Same in French (« Nestor »). The log never has a gaze position.
 
 ## Full installation (Setup.exe, UI access)
 

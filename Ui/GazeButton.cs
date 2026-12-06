@@ -225,8 +225,8 @@ namespace Prunel
         }
 
         /// <summary>
-        /// Paints the symbol in another color than white: for example the color swatches of the
-        /// bulb page of HomeMode (a full circle in the color itself).
+        /// Paints the symbol in another color than white (for example a color swatch: a full
+        /// circle in the color itself).
         /// </summary>
         public void SetSymbolBrush(Brush brush)
         {

@@ -27,7 +27,10 @@ namespace Prunel
         public const string MouseTracking = "mouseTracking";
         public const string Quit = "quit";
 
-        /// <summary>The house: plugs, bulbs, 3D printers, through the Maison service (see HomeMode).</summary>
+        /// <summary>
+        /// "Nestor": opens the page of Nestor, the local assistant (plugs, bulbs, 3D printers,
+        /// later notes and diary), in the browser. The stored value stays "home".
+        /// </summary>
         public const string Home = "home";
 
         /// <summary>The names, in the order of the settings choice.</summary>
