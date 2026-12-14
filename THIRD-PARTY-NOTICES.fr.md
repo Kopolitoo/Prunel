@@ -27,11 +27,17 @@ qui viennent d'autres personnes, et ce que Prunel utilise sans le livrer.
   filtre pour le construire ; aucun de ses mots n'a été ajouté. Détails (en anglais) :
   [Dictionaries/LICENSE-FrequencyWords.txt](Dictionaries/LICENSE-FrequencyWords.txt).
 
-### Icône et logo de l'application : `Resources/Prunel.ico`, `docs/images/prunel-logo.png`
+### Icône de l'application : `Resources/Prunel.ico`, `Resources/Prunel.svg`
 
-Images d'abord créées avec ChatGPT (OpenAI), puis retouchées par l'auteur du projet avec
+Dessinée en code SVG par Claude (Anthropic) pour l'auteur du projet, dans le style commun de la
+suite kopol (https://kopol.xyz). `Prunel.svg` en est la source ; `Prunel.ico` contient la même
+image en plusieurs tailles. Distribuée sous licence MIT comme le reste du projet.
+
+### Logo : `docs/images/prunel-logo.png`
+
+Image d'abord créée avec ChatGPT (OpenAI), puis retouchée par l'auteur du projet avec
 Photocraft. Les conditions d'utilisation d'OpenAI donnent les droits sur les images créées à la
-personne qui les a demandées ; l'icône et le logo sont distribués sous licence MIT comme le reste du projet.
+personne qui les a demandées ; le logo est distribué sous licence MIT comme le reste du projet.
 
 ### Inno Setup (installateur seulement)
 
