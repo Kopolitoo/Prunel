@@ -15,3 +15,11 @@
   other: README, CONTRIBUTING, THIRD-PARTY-NOTICES, docs/user-guide, docs/architecture,
   docs/manual-tests. Update both with the code (see CONTRIBUTING.md, Documentation).
 - See CONTRIBUTING.md for the general rules.
+- **Releasing a version**: workflow *Release* on GitHub with the number, review the
+  draft, then "Publish release".
+  **Then, once the setup is published, update the kopol.xyz website** (owner's clone
+  `D:\TRAVAIL\KOPOL.XYZ`, follow its `CLAUDE.md`): pages `prunel/index.html` and
+  `en/prunel/index.html`, download links (`…/releases/latest` today, or
+  `…/releases/download/vX.Y.Z/Prunel-X.Y.Z-setup.exe`), the "Version …" line, and texts or
+  screenshots if features changed. Check that the setup link works before merging the website pull request: merging puts
+  it online at OVH.
