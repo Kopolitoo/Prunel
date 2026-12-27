@@ -94,6 +94,13 @@ autour de cet endroit pendant ce temps. Ce délai se règle dans
 Paramètres, catégorie « Regard », onglet « Pause », « Relâcher le bouton maintenu » ; 0 le
 désactive (pour les jeux où l'on regarde un endroit fixe, bouton enfoncé).
 
+## Clic central
+
+Pour les jeux qui utilisent le bouton central de la souris (le clic de la molette). On ajoute
+« Clic central » sur la couronne dans la configuration des icônes (il n'y est pas par défaut ; fond
+violet léger, comme les autres actions de jeu). On fixe l'endroit et on le choisit : Prunel clique
+avec le bouton central à cet endroit, avec Ctrl, Maj ou Alt s'ils sont allumés.
+
 ## Défilement
 
 On choisit « Défilement » dans le choix d'action. Le cercle reste en place. On regarde au-dessus,

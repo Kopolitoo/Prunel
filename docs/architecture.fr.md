@@ -189,6 +189,9 @@ DLL a été trouvée. Comment un utilisateur les récupère : voir le
   onglet « Pause », `settings.json` version 30 ; anneau vert `ShowRing` dès 20 % du délai) : le curseur est posé sur le point fixé, puis
   `MovementMode(x, y)` ignore une nouvelle fixation à cet endroit ; `Quit` relâche toujours le bouton
   et les modificateurs.
+- Clic central : action de couronne `MiddleClick` (pas placée par défaut, bouton violet de jeu),
+  exécutée comme les autres clics (`MouseInjector.Click(MouseSide.Middle)` sur P, avec les
+  modificateurs actifs).
 - `GazeButton` : un bouton activable au regard (symbole de la police Windows, pastille,
   anneau, libellé au survol), dessiné sur le calque. Il peut être vide (« + » grisé),
   indisponible (son symbole, grisé) ou allumé (bord vert, pour un interrupteur).

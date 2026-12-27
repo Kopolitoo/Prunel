@@ -180,6 +180,8 @@ DLL was found. How a user gets them: see the [user guide](user-guide.md#eyetrack
   gaze fixed (`FixationDetector`) for `HoldReleaseDelay` (issue #158, 1.5 s, 0 = off, "Pause" tab,
   `settings.json` version 30; green ring `ShowRing` from 20 % of the delay): the cursor is put on the fixated point, then `MovementMode(x, y)`
   ignores a new fixation there; `Quit` always releases the button and the modifiers.
+- Middle click: crown action `MiddleClick` (not placed by default, violet game button), executed
+  like the other clicks (`MouseInjector.Click(MouseSide.Middle)` on P, with the active modifiers).
 - `GazeButton`: a button activated by gaze (symbol of the Windows font, badge, ring, label on
   hover), drawn on the overlay. It can be empty (greyed "+"), unavailable (its symbol, greyed) or
   lit (green border, for a switch).

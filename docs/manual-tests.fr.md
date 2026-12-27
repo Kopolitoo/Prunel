@@ -718,6 +718,19 @@ dossier NESTOR).
 3. Nestor arrêté : le navigateur montre sa page d'erreur ; Prunel n'est pas bloqué.
 4. Pareil en anglais (« Nestor »). Le journal n'a jamais une position du regard.
 
+## 47. Clic central (action de jeu)
+
+1. Configuration des icônes : la liste de la couronne montre « Clic central » (symbole de la
+   souris, pastille M, fond violet), après « Droit maintenu ». Le placer sur un emplacement.
+2. Dans un navigateur, fixer un lien et choisir « Clic central » : le lien s'ouvre dans un nouvel
+   onglet (ou, sur une partie vide de la page, l'icône de défilement automatique apparaît). Retour
+   au mode mouvement.
+3. Dans un jeu qui utilise le bouton central : le jeu réagit comme avec un vrai clic de molette.
+4. Ctrl allumé dans le choix d'action, puis « Clic central » : Ctrl est enfoncé avec le clic, puis
+   éteint.
+5. Pareil en anglais (« Middle click », pastille M). Le journal n'écrit « Action choice:
+   MiddleClick » qu'avec le journal détaillé, et jamais une position du regard.
+
 ## Installation complète (Setup.exe, accès à l'interface)
 
 Prendre le zip `Prunel-setup-…` de la compilation automatique (page Actions de la pull request,

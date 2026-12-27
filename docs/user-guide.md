@@ -88,6 +88,13 @@ released there (handy to drop something); a green arc fills around that spot mea
 "Pause" tab, "Release the held button"; 0 turns it off (for games where you look at one spot
 with the button held).
 
+## Middle click
+
+For games that use the middle mouse button (the wheel click). Add "Middle click" to the crown in
+the icon configuration screen (not there by default; light violet background, like the other game
+actions). Stare at the spot and choose it: Prunel clicks the middle button there, with Ctrl,
+Shift or Alt if they are lit.
+
 ## Scroll
 
 Choose "Scroll" in the action choice. The circle stays in place. Look above, below, left or

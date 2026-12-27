@@ -8,7 +8,10 @@ namespace Prunel
     internal enum MouseSide
     {
         Left,
-        Right
+        Right,
+
+        /// <summary>The middle button (wheel click), used by some games.</summary>
+        Middle
     }
 
     /// <summary>
@@ -35,6 +38,7 @@ namespace Prunel
         private static readonly object Lock = new object();
         private static bool _leftDown;
         private static bool _rightDown;
+        private static bool _middleDown;
 
         /// <summary>Presses the button (if it is not already pressed).</summary>
         public static void Press(MouseSide side)
@@ -46,8 +50,8 @@ namespace Prunel
                     return;
                 }
 
-                uint flag = side == MouseSide.Left
-                    ? NativeMethods.MOUSEEVENTF_LEFTDOWN
+                uint flag = side == MouseSide.Left ? NativeMethods.MOUSEEVENTF_LEFTDOWN
+                    : side == MouseSide.Middle ? NativeMethods.MOUSEEVENTF_MIDDLEDOWN
                     : NativeMethods.MOUSEEVENTF_RIGHTDOWN;
 
                 if (Send(flag))
@@ -67,8 +71,8 @@ namespace Prunel
                     return;
                 }
 
-                uint flag = side == MouseSide.Left
-                    ? NativeMethods.MOUSEEVENTF_LEFTUP
+                uint flag = side == MouseSide.Left ? NativeMethods.MOUSEEVENTF_LEFTUP
+                    : side == MouseSide.Middle ? NativeMethods.MOUSEEVENTF_MIDDLEUP
                     : NativeMethods.MOUSEEVENTF_RIGHTUP;
 
                 if (Send(flag))
@@ -111,16 +115,17 @@ namespace Prunel
         {
             Release(MouseSide.Left);
             Release(MouseSide.Right);
+            Release(MouseSide.Middle);
         }
 
-        /// <summary>True if one of the two buttons is pressed by Prunel.</summary>
+        /// <summary>True if one of the buttons is pressed by Prunel.</summary>
         public static bool AnyPressed
         {
             get
             {
                 lock (Lock)
                 {
-                    return _leftDown || _rightDown;
+                    return _leftDown || _rightDown || _middleDown;
                 }
             }
         }
@@ -233,18 +238,27 @@ namespace Prunel
 
         private static bool IsDown(MouseSide side)
         {
-            return side == MouseSide.Left ? _leftDown : _rightDown;
+            switch (side)
+            {
+                case MouseSide.Left: return _leftDown;
+                case MouseSide.Middle: return _middleDown;
+                default: return _rightDown;
+            }
         }
 
         private static void SetDown(MouseSide side, bool value)
         {
-            if (side == MouseSide.Left)
+            switch (side)
             {
-                _leftDown = value;
-            }
-            else
-            {
-                _rightDown = value;
+                case MouseSide.Left:
+                    _leftDown = value;
+                    break;
+                case MouseSide.Middle:
+                    _middleDown = value;
+                    break;
+                default:
+                    _rightDown = value;
+                    break;
             }
         }
 
