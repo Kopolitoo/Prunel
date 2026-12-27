@@ -45,7 +45,13 @@ namespace Prunel
         HoldLeft,
 
         /// <summary>Same with the right button (issue #126: games such as Back to Bed).</summary>
-        HoldRight
+        HoldRight,
+
+        /// <summary>
+        /// A click of the middle button (wheel click) on P, for the games that use it. Added
+        /// at the end, like Keyboard.
+        /// </summary>
+        MiddleClick
     }
 
     /// <summary>
@@ -106,7 +112,9 @@ namespace Prunel
                         ChoiceAction.Keyboard,
                         // Not placed by default either (issue #126).
                         ChoiceAction.HoldLeft,
-                        ChoiceAction.HoldRight
+                        ChoiceAction.HoldRight,
+                        // Not placed by default either (game action).
+                        ChoiceAction.MiddleClick
                     };
                 case IconGroup.Modifiers:
                     return new[] { ChoiceAction.Ctrl, ChoiceAction.Shift, ChoiceAction.Alt };
@@ -228,6 +236,7 @@ namespace Prunel
                 case ChoiceAction.Keyboard: return Texts.Get("action.keyboard.short");
                 case ChoiceAction.HoldLeft: return Texts.Get("action.holdLeft.short");
                 case ChoiceAction.HoldRight: return Texts.Get("action.holdRight.short");
+                case ChoiceAction.MiddleClick: return Texts.Get("action.middleClick.short");
                 default: return Texts.Get("action.back.short");
             }
         }
@@ -240,7 +249,7 @@ namespace Prunel
         ///   E8C8 = copy, E8C6 = scissors (cut), E77F = clipboard (paste),
         ///   E765 = keyboard, E72E = padlock (hold a button, issue #126).
         /// The three clicks share the mouse symbol, the three drag and drops the four arrows;
-        /// the badge tells them apart (G = left, D = right, A = android).
+        /// the badge tells them apart (G = left, D = right, M = middle, A = android).
         /// The modifiers simply show their name ("Ctrl", "Maj", "Alt").
         /// </summary>
         public static GazeButton CreateButton(ChoiceAction action)
@@ -285,6 +294,10 @@ namespace Prunel
                     return new GazeButton("\uE72E", Texts.Get("action.badge.left"), Texts.Get("action.holdLeft.label")).MarkAsGame();
                 case ChoiceAction.HoldRight:
                     return new GazeButton("\uE72E", Texts.Get("action.badge.right"), Texts.Get("action.holdRight.label")).MarkAsGame();
+                case ChoiceAction.MiddleClick:
+                    // The mouse symbol of the clicks, badge M (middle); violet background: a game
+                    // action.
+                    return new GazeButton("\uE962", Texts.Get("action.badge.middle"), Texts.Get("action.middleClick.label")).MarkAsGame();
                 default:
                     return new GazeButton("", null, Texts.Get("action.back.label"));
             }

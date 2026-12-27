@@ -385,6 +385,9 @@ namespace Prunel
                 case ChoiceAction.RightClick:
                     MouseInjector.Click(MouseSide.Right);
                     break;
+                case ChoiceAction.MiddleClick:
+                    MouseInjector.Click(MouseSide.Middle);
+                    break;
                 case ChoiceAction.DoubleClick:
                     MouseInjector.DoubleClick(AppSettings.Current.DoubleClickGap);
                     break;

@@ -656,6 +656,18 @@ NESTOR folder).
 3. Nestor stopped: the browser shows its error page; Prunel is not blocked.
 4. Same in French (« Nestor »). The log never has a gaze position.
 
+## 47. Middle click (game action)
+
+1. Icon configuration: the crown list shows "Middle click" (mouse symbol, badge M, violet
+   background), after "Hold right". Place it on a slot.
+2. In a browser, stare at a link and choose "Middle click": the link opens in a new tab (or, on
+   an empty part of the page, the auto-scroll icon appears). Back to movement mode.
+3. In a game that uses the middle button: the game reacts as with a real wheel click.
+4. Ctrl lit in the action choice, then "Middle click": Ctrl is pressed with the click and
+   switched off afterwards.
+5. Same in French (« Clic central », badge M). The log says "Action choice: MiddleClick" only
+   with the detailed log, and never a gaze position.
+
 ## Full installation (Setup.exe, UI access)
 
 Use the `Prunel-setup-…` zip of the automatic build (Actions page of the pull request,
